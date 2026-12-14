@@ -1,0 +1,6 @@
+import {
+  "moonbitstack/moonaudio/spec",
+  "moonbitstack/moonaudio/codec",
+  "moonbitstack/moonaudio/spatial",
+  "moonbitstack/moonaudio/out",
+}

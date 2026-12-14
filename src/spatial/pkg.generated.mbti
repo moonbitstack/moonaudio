@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonaudio/spatial"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonaudio/spec",
+}
+
+// Values
+pub fn spatialize_3d((Double, Double, Double), (Double, Double, Double), ref_dist? : Double, max_dist? : Double) -> (Double, Double)
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct GainEffect {
+  gain : Double
+}
+pub fn GainEffect::new(Double) -> Self
+pub impl @spec.EffectNode for GainEffect
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LowpassEffect {
+  norm_cutoff : Double
+  q : Double
+}
+pub fn LowpassEffect::new(Double, q? : Double) -> Self
+pub impl @spec.EffectNode for LowpassEffect
+
+pub(all) struct Mixer {
+  effects : Array[&@spec.EffectNode]
+}
+pub fn Mixer::add_effect(Self, &@spec.EffectNode) -> Unit
+pub fn Mixer::mix(Self, Array[Array[Double]]) -> Array[Double]
+pub fn Mixer::new() -> Self
+
+// Type aliases
+
+// Traits

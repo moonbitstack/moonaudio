@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonaudio/codec"
+
+import {
+  "moonbitstack/moonaudio/spec",
+}
+
+// Values
+pub fn decode_wav_pcm16(BytesView) -> Result[@spec.AudioBuffer, String]
+
+pub fn encode_wav_pcm16(@spec.AudioBuffer) -> Bytes
+
+pub fn sniff_container(BytesView) -> @spec.ContainerKind
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

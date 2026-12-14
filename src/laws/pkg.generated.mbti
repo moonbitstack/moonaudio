@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonaudio/laws"
+
+// Values
+pub fn law_channels_valid(Int32) -> Bool
+
+pub fn law_pcm16_clamped(Int32) -> Bool
+
+pub fn law_ring_capacity_bound(Int32, Int32) -> Bool
+
+pub fn law_sample_rate_positive(Int32) -> Bool
+
+pub fn law_wav_header_offset(Int32) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

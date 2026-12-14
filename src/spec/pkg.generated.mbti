@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonaudio/spec"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AudioBuffer {
+  format : AudioFormat
+  samples : Array[Double]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AudioFormat {
+  sample_rate : Int32
+  channels : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ContainerKind {
+  Wav
+  Ogg
+  Mp3
+  Flac
+  Unknown
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait AudioOutput {
+  fn write_frames(Self, ArrayView[Double]) -> Int32
+}
+
+pub(open) trait EffectNode {
+  fn process(Self, Array[Double]) -> Array[Double]
+}

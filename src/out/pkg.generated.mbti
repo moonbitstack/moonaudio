@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonaudio/out"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonaudio/spec",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum BackendKind {
+  WebAudio
+  Wasapi
+  CoreAudio
+  Alsa
+  Null
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NullOutput {
+  backend : BackendKind
+  mut frames_written : Int32
+}
+pub fn NullOutput::new(backend? : BackendKind) -> Self
+pub impl @spec.AudioOutput for NullOutput
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RingBufferOutput {
+  capacity : Int32
+  buffer : Array[Double]
+}
+pub fn RingBufferOutput::new(Int32) -> Self
+pub impl @spec.AudioOutput for RingBufferOutput
+
+// Type aliases
+
+// Traits

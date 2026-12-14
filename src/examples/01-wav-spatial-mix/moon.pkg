@@ -1,0 +1,6 @@
+import {
+  "moonbitstack/moonaudio",
+  "moonbitstack/moonaudio/spatial",
+}
+
+pkgtype(kind: "executable")
