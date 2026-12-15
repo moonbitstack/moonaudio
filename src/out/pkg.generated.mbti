@@ -4,6 +4,8 @@ package "moonbitstack/moonaudio/out"
 import {
   "moonbitlang/core/debug",
   "moonbitstack/moonaudio/spec",
+  "moonbitstack/moonsync",
+  "moonbitstack/moonsync/chan",
 }
 
 // Values
@@ -35,6 +37,17 @@ pub(all) struct RingBufferOutput {
 }
 pub fn RingBufferOutput::new(Int32) -> Self
 pub impl @spec.AudioOutput for RingBufferOutput
+
+pub struct SpscAudioOutput {
+  ring : @chan.Spsc[Double]
+}
+pub fn SpscAudioOutput::as_source(Self) -> @moonsync.Source[Double]
+pub fn SpscAudioOutput::buffered(Self) -> Int32
+pub fn SpscAudioOutput::capacity(Self) -> Int32
+pub fn SpscAudioOutput::new(capacity? : Int32) -> Self
+pub fn SpscAudioOutput::read_frames(Self, Int32) -> Array[Double]
+pub impl @spec.AudioOutput for SpscAudioOutput
+pub impl @moonsync.Closable for SpscAudioOutput
 
 // Type aliases
 
