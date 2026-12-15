@@ -2,6 +2,14 @@ name = "moonbitstack/moonaudio"
 
 version = "0.0.1"
 
+readme = "README.md"
+
+repository = "https://github.com/moonbitstack/moonaudio"
+
+license = "Apache-2.0"
+
+description = "MoonBit moonaudio library."
+
 source = "src"
 
 import {
