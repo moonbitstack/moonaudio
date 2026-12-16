@@ -20,3 +20,7 @@ test "readme quick start" {
   assert_eq(@moonaudio.sniff(raw), @spec.ContainerKind::Wav)
 }
 ```
+
+## Conformance
+
+- PCM/WAV, Ogg/Vorbis decode, resampler, and spatializer invariants proved in `src/laws` (`moon prove src/laws`) and checked via `scripts/verify_audio_ref.py`.
