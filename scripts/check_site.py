@@ -47,6 +47,9 @@ REQUIRED = [
     "docs/assets/site.css",
     "docs/assets/site.js",
     "docs/assets/demo.js",
+    "docs/daw.html",
+    "docs/assets/daw.css",
+    "docs/assets/daw.js",
     "docs/skills/moonaudio/SKILL.md",
     "scripts/gen_api.py",
     "scripts/check_snippets.py",
@@ -122,6 +125,57 @@ for name in PAGES:
         body = read(p)
         if body.count('class="nav-links"') != 1:
             fail(f"docs/{name}: expected one primary navigation block")
+
+# ---------------------------------------------------------------- easter-egg workstation page
+daw_path = DOCS / "daw.html"
+if daw_path.is_file():
+    daw = read(daw_path)
+    for needle, why in [
+        ('<html lang="en"', "html lang must default to en"),
+        ('charset="utf-8"', "missing charset"),
+        ('name="viewport"', "missing viewport meta"),
+        ("<title>", "missing title"),
+        ('name="description"', "missing description meta"),
+        ('rel="stylesheet" href="assets/daw.css"', "must load its own DAW stylesheet"),
+        ('<script src="assets/site.js"></script>', "must load the shared roll/theme script"),
+        ('type="module" src="assets/daw.js"', "must load its own DAW script"),
+        ("assets/logo.svg", "missing logo reference"),
+        ("data-page=\"daw\"", "missing easter page marker"),
+        ("data-mode=\"system\"", "missing theme mode control"),
+        ("data-mode=\"light\"", "missing day theme control"),
+        ("data-mode=\"dark\"", "missing night theme control"),
+        ('data-lang="mbt"', "missing a compiled MoonBit console snippet"),
+    ]:
+        if needle not in daw:
+            fail(f"docs/daw.html: {why} ({needle})")
+    if daw.count(REPO) < 2:
+        fail("docs/daw.html: expected GitHub links in header and footer")
+    if 'id="dwScope"' not in daw or 'id="dwRack"' not in daw or 'id="dwRadar"' not in daw:
+        fail("docs/daw.html: missing monitor / channel rack / radar elements")
+    if "data-exit" not in daw:
+        fail("docs/daw.html: missing a way back to the documentation site")
+    m = re.search(r'<link rel="icon" href="([^"]+)"', daw)
+    if not m or not m.group(1).startswith("data:image/svg+xml"):
+        fail("docs/daw.html: missing inline SVG favicon")
+    elif "xmlns='http://www.w3.org/2000/svg'" not in __import__("urllib.parse").parse.unquote(m.group(1)):
+        fail("docs/daw.html: favicon data URI lacks xmlns with single quotes")
+    # the easter page must stay independent of the documentation stylesheet
+    if 'assets/site.css' in daw:
+        fail("docs/daw.html: easter page must not depend on the documentation site stylesheet")
+
+site_js_path = DOCS / "assets" / "site.js"
+if site_js_path.is_file():
+    sjs = read(site_js_path)
+    for needle, why in [
+        ("daw.html", "missing easter-page routing"),
+        ("location.replace", "missing redirect for the easter roll"),
+        ("Math.random() < 0.25", "missing the 25% easter roll"),
+        ("moonaudio-skin", "missing session skin storage"),
+    ]:
+        if needle not in sjs:
+            fail(f"docs/assets/site.js: {why}")
+    if "script" in sjs and "onEasterPage" not in sjs:
+        fail("docs/assets/site.js: missing easter page detection")
 
 # ---------------------------------------------------------------- api completeness
 def mbti_names(path: Path) -> list[str]:
@@ -252,6 +306,25 @@ if css_path.is_file():
     # custom webkit scrollbar rules
     if "::-webkit-scrollbar" not in css:
         fail("site.css: custom webkit scrollbar rules missing")
+
+daw_css_path = DOCS / "assets" / "daw.css"
+if daw_css_path.is_file():
+    dc = read(daw_css_path)
+    for needle in ("@supports not selector(::-webkit-scrollbar)", "::-webkit-scrollbar", "user-select:none", "-webkit-user-select:none", "user-select:text", "-webkit-user-drag:none"):
+        if needle not in dc.replace(" ", ""):
+            if needle not in dc and needle != "user-select:none":
+                fail(f"assets/daw.css: missing {needle}")
+    outside_dc = strip_supports_not(dc)
+    for prop in ("scrollbar-width", "scrollbar-color"):
+        if prop in outside_dc:
+            fail(f"assets/daw.css: {prop} appears outside the @supports not selector guard")
+    for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", dc):
+        sel, body = m.group(1).strip(), m.group(2)
+        if "border-radius" not in body:
+            continue
+        for side in ("border-left", "border-top"):
+            if side in body:
+                fail(f"assets/daw.css: rule mixes {side} with border-radius: {sel[:60]}")
 
 # ---------------------------------------------------------------- wiring files
 gitignore = read(ROOT / ".gitignore") if (ROOT / ".gitignore").is_file() else ""

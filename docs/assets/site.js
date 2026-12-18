@@ -19,6 +19,20 @@
   }
   root.dataset.skin = skin;
 
+  /* The easter egg is its own Studio Workstation page, not a skin on the docs
+     pages: when rolled, every docs page funnels to daw.html; when not, the
+     easter page funnels back to the home page. */
+  const pageName = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  const onEasterPage = pageName === "daw.html";
+  if (skin === "daw" && !onEasterPage) {
+    location.replace("daw.html" + location.search + location.hash);
+    return;
+  }
+  if (skin === "heat" && onEasterPage) {
+    location.replace("index.html");
+    return;
+  }
+
   /* ---------- theme: system (default) | light | dark | scheduled 07:00-19:00 + IANA timezone ---------- */
   const THEME_KEY = "moonaudio-theme";
   const TZ_KEY = "moonaudio-tz";

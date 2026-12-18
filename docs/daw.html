@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-skin="daw" data-page="daw" data-title-en="moonaudio — Studio Workstation" data-title-zh="moonaudio — 工作室音频工作台">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>moonaudio — Studio Workstation</title>
+<meta name="description" content="moonaudio Studio Workstation: a studio-style easter-egg page driven by the moonaudio library compiled to JavaScript — transport, channel rack, mixer, oscilloscope monitor, container sniffer and output sinks.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0f11'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23ffb648' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%235bc8f5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/daw.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#dwMain" style="position:absolute;left:-999px;top:0">Skip to content</a>
+
+<div class="wrap">
+  <div class="app">
+    <div class="menubar">
+      <span class="lights"><i></i><i></i><i></i></span>
+      <a class="dw-brand" href="daw.html"><img src="assets/logo.svg" alt="" width="20" height="20">moonaudio</a>
+      <span class="dw-proj">SIGNAL_CHAIN_01.demo</span>
+      <span class="dw-chip">48 kHz · 16-bit PCM</span>
+      <span class="dw-chip live">● 4 TARGETS READY</span>
+      <span class="spacer"></span>
+      <span class="dw-seg" role="group" aria-label="Theme">
+        <button type="button" data-mode="system">Auto</button>
+        <button type="button" data-mode="light">Day</button>
+        <button type="button" data-mode="dark">Night</button>
+      </span>
+      <button class="dw-exit" id="dwExit" type="button">Main site ↗</button>
+      <a class="dw-gh" href="https://github.com/moonbitstack/moonaudio" target="_blank" rel="noopener" aria-label="GitHub repository">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+        GitHub
+      </a>
+    </div>
+
+    <div class="transbar">
+      <div class="transport" role="group" aria-label="Transport">
+        <button class="tbtn" id="dwHome" type="button" aria-label="Return to start"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v12H3zM13 2v12L6 8z"/></svg></button>
+        <button class="tbtn" id="dwStop" type="button" aria-label="Stop"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1"/></svg></button>
+        <button class="tbtn play on" id="dwPlay" type="button" aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button>
+        <button class="tbtn rec" id="dwRec" type="button" aria-label="Arm record"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5"/></svg></button>
+      </div>
+
+      <div class="display" aria-label="Transport readout">
+        <div class="grp"><span class="lbl">Bar · Beat · Tick</span><span class="val" id="dwPos">001<span class="sfx">|</span>1<span class="sfx">|</span>000</span></div>
+        <div class="grp"><span class="lbl">Tempo</span><span class="val">120<span class="sfx">BPM</span></span></div>
+        <div class="grp"><span class="lbl">Signature</span><span class="val small">4/4</span></div>
+        <div class="grp"><span class="lbl">Sample rate</span><span class="val small">48 000<span class="sfx">Hz</span></span></div>
+      </div>
+
+      <div class="master">
+        <div>
+          <div class="lbl" style="font:600 7.5px/1 var(--d-mono,ui-monospace,monospace);letter-spacing:.18em;color:var(--d-dim);margin-bottom:4px;text-transform:uppercase">Master L / R</div>
+          <div class="meter-v" id="dwMasterMeter"></div>
+        </div>
+      </div>
+    </div>
+
+    <main id="dwMain">
+      <div class="work">
+        <aside class="side">
+          <div class="side-title">Track list · 4 stages</div>
+          <div class="track sel" data-track="0"><span class="stripe"></span><div><b>WAV Codec</b><small>codec · encode/decode</small></div><div class="ms"><i class="on">M</i><i>S</i></div></div>
+          <div class="track" data-track="1"><span class="stripe"></span><div><b>Gain Stage</b><small>spatial · GainEffect</small></div><div class="ms"><i>M</i><i>S</i></div></div>
+          <div class="track" data-track="2"><span class="stripe"></span><div><b>Lowpass Bus</b><small>spatial · LowpassEffect</small></div><div class="ms"><i>M</i><i>S</i></div></div>
+          <div class="track" data-track="3"><span class="stripe"></span><div><b>Spatial 3D</b><small>spatial · spatialize_3d</small></div><div class="ms"><i>M</i><i>S</i></div></div>
+        </aside>
+
+        <section class="timeline" aria-label="Arrangement">
+          <div class="tl-head"><span>Arrangement — encode_wav → EffectNode → Mixer → spatialize_3d</span><span>4 bars · loop</span></div>
+          <div class="ruler" id="dwRuler"></div>
+          <div class="lanes">
+            <div class="playhead" id="dwPh" style="left:0"></div>
+            <div class="lane">
+              <div class="clip c0">
+                <svg viewBox="0 0 54 22" fill="none" aria-hidden="true"><path d="M1 11h4l2-6 3 12 3-9 3 7 3-11 3 13 3-8 3 6 3-9 3 8 3-4 3 5 3-7 3 4h6" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                ENCODE_WAV → DECODE_WAV · 5 samples
+              </div>
+            </div>
+            <div class="lane">
+              <div class="clip c1"><svg viewBox="0 0 54 22" fill="none" aria-hidden="true"><path d="M1 4h52" stroke="currentColor" stroke-width="1"/><path d="M1 11c6-7 10 7 16 0s10 7 16 0 10 7 16 0" stroke="currentColor" stroke-width="1.4"/><path d="M1 18h52" stroke="currentColor" stroke-width="1" opacity=".45"/></svg>GAIN_EFFECT(0.70)</div>
+            </div>
+            <div class="lane">
+              <div class="clip c2"><svg viewBox="0 0 54 22" fill="none" aria-hidden="true"><path d="M2 17V9M9 17V4M16 17V12M23 17V6M30 17V10M37 17V3M44 17V8M51 17V13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>LOWPASS_EFFECT · biquad q 0.71</div>
+            </div>
+            <div class="lane">
+              <div class="clip c3"><svg viewBox="0 0 54 22" fill="none" aria-hidden="true"><circle cx="10" cy="11" r="5" stroke="currentColor"/><circle cx="44" cy="11" r="5" stroke="currentColor"/><path d="M10 11h34" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="32" cy="11" r="3" fill="currentColor"/></svg>SPATIALIZE_3D → L / R</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="decks">
+        <section class="deck" aria-label="Channel rack">
+          <div class="deck-head"><h2>Channel Rack</h2><span>16 STEPS · 4 STAGES</span></div>
+          <div class="rack dw-scroll" id="dwRack"></div>
+        </section>
+
+        <section class="deck" aria-label="Mixer">
+          <div class="deck-head"><h2>Mixer</h2><span>MOONDSP · EFFECTNODE</span></div>
+          <div class="mix">
+            <div class="ch" data-ch="0">
+              <div class="ch-cap"><b>FREQ</b>source</div><span class="slot"></span>
+              <div class="knob" id="knobFreq" style="--v:43"></div>
+              <div class="fader-wrap">
+                <div class="fader"><span class="fslot"></span><span class="cap" id="capFreq"></span><input id="mxFreq" type="range" min="110" max="880" step="10" value="440" aria-label="Oscillator frequency"></div>
+                <div class="mtr" data-ch="0"></div>
+              </div>
+              <div class="db" id="mxFreqV">440 Hz</div>
+            </div>
+            <div class="ch" data-ch="1">
+              <div class="ch-cap"><b>GAIN</b>GainEffect</div><span class="slot"></span>
+              <div class="knob" id="knobGain" style="--v:70"></div>
+              <div class="fader-wrap">
+                <div class="fader"><span class="fslot"></span><span class="cap" id="capGain"></span><input id="mxGain" type="range" min="0" max="100" step="1" value="70" aria-label="GainEffect gain"></div>
+                <div class="mtr" data-ch="1"></div>
+              </div>
+              <div class="db" id="mxGainV">−3.1 dB</div>
+            </div>
+            <div class="ch" data-ch="2">
+              <div class="ch-cap"><b>LPF</b>Lowpass</div><span class="slot"></span>
+              <div class="knob" id="knobCut" style="--v:26"></div>
+              <div class="fader-wrap">
+                <div class="fader"><span class="fslot"></span><span class="cap" id="capCut"></span><input id="mxCut" type="range" min="4" max="96" step="1" value="26" aria-label="LowpassEffect cutoff"></div>
+                <div class="mtr" data-ch="2"></div>
+              </div>
+              <div class="db" id="mxCutV">0.26</div>
+            </div>
+            <div class="ch" data-ch="3">
+              <div class="ch-cap"><b>SPAT</b>Source X</div><span class="slot"></span>
+              <div class="knob" id="knobPan" style="--v:57"></div>
+              <div class="fader-wrap">
+                <div class="fader"><span class="fslot"></span><span class="cap" id="capPan"></span><input id="mxPan" type="range" min="0" max="100" step="1" value="57" aria-label="spatialize_3d source X"></div>
+                <div class="mtr" data-ch="3"></div>
+              </div>
+              <div class="db" id="mxPanV">+0.7 m</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="deck" aria-label="Inspector">
+          <div class="deck-head"><h2>Inspector · Monitor</h2><span>SPEC · SPATIAL · OUT</span></div>
+          <div class="insp dw-scroll">
+            <div class="scope">
+              <canvas id="dwScope" width="620" height="284"></canvas>
+              <span class="sc1">L / R MONITOR</span>
+              <span class="sc2" id="dwLR">L — · R —</span>
+              <span class="sc3" id="dwParam">440 Hz · G 0.70 · LP 0.26</span>
+            </div>
+            <div class="io">
+              <div class="box">
+                <div class="box-t"><span>sniff_container</span><span>codec</span></div>
+                <div class="chips" id="dwSniff">
+                  <button type="button" data-k="wav" class="on">WAV</button><button type="button" data-k="ogg">Ogg</button><button type="button" data-k="mp3">MP3</button><button type="button" data-k="flac">FLAC</button>
+                </div>
+                <div class="read" id="dwSniffOut">→ <b>ContainerKind::Wav</b></div>
+              </div>
+              <div class="box">
+                <div class="box-t"><span>AudioOutput</span><span>out</span></div>
+                <div class="chips" id="dwCapSeg">
+                  <button type="button" data-cap="2">cap 2</button><button type="button" data-cap="4" class="on">cap 4</button><button type="button" data-cap="8">cap 8</button>
+                </div>
+                <div class="read" id="dwSinkOut">Ring — · Spsc — · Null —</div>
+                <button class="act" id="dwSinkRun" type="button">write_frames × 3</button>
+              </div>
+            </div>
+            <div class="spatial">
+              <div class="radar" id="dwRadar" aria-label="spatialize_3d radar">
+                <span class="lis"></span><span class="src" id="dwDot"></span>
+              </div>
+              <div class="sp-info">
+                <div class="pair"><span>LEFT GAIN</span><b id="dwLG">—</b></div>
+                <div class="bar"><i id="dwLBar" style="--w:0%"></i></div>
+                <div class="pair"><span>RIGHT GAIN</span><b id="dwRG">—</b></div>
+                <div class="bar r"><i id="dwRBar" style="--w:0%"></i></div>
+                <div class="pair"><span>SOURCE</span><span id="dwSrcV">x +0.7 m · z +1.6 m</span></div>
+                <div class="pair"><span>DIST</span><span id="dwDistV">— m</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="lower">
+        <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>console.mbt</span><button class="copy" id="dwCopy" type="button">Copy</button></div>
+        <pre data-lang="mbt"><code><span class="c">// encode a buffer and sniff the container</span>
+<span class="k">let</span> raw = @moonaudio.encode_wav({
+  format: { sample_rate: <span class="s">48000</span>, channels: <span class="s">1</span> },
+  samples: [<span class="s">0.0</span>, <span class="s">0.5</span>, <span class="s">-0.5</span>, <span class="s">0.25</span>],
+})
+<span class="k">let</span> kind = @moonaudio.sniff(raw)
+<span class="c">// equal-power 3D pan: source x = 0.8 m, z = 1.6 m</span>
+<span class="k">let</span> (lg, rg) = @moonaudio.spatialize(
+  (<span class="s">0.0</span>, <span class="s">0.0</span>, <span class="s">0.0</span>),
+  (<span class="s">0.8</span>, <span class="s">0.0</span>, <span class="s">1.6</span>),
+)
+<span class="c">// hand frames to a bounded sink</span>
+<span class="k">let</span> sink = @moonaudio.new_ring_output(<span class="s">4</span>)
+<span class="k">let</span> written = @moonaudio.write_to_output(sink, [<span class="s">0.5</span>, <span class="s">-0.5</span>][:])</code></pre>
+        <div class="read" id="dwEngineNote" style="font-size:9px;margin-top:8px">Monitor driven by docs/engine/moonaudio.js compiled from src/examples/browser.</div>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>moonaudio · moonbitstack · studio workstation easter egg</span>
+      <span>
+        <a href="https://github.com/moonbitstack/moonaudio" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="index.html" data-exit>Documentation ↗</a>
+      </span>
+    </footer>
+  </div>
+</div>
+
+<script type="module" src="assets/daw.js"></script>
+</body>
+</html>
