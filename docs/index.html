@@ -68,6 +68,20 @@
 <main id="main">
   <div class="wrap">
     <section class="hero">
+      <svg class="hero-wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="hw1" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#2ef2ff" stop-opacity="0"/><stop offset=".22" stop-color="#2ef2ff"/>
+            <stop offset=".5" stop-color="#b8ff2e"/><stop offset=".78" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff2fa0" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="hw2" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0" stop-color="#ffe14d" stop-opacity="0"/><stop offset=".25" stop-color="#ffe14d"/>
+            <stop offset=".55" stop-color="#ff2fa0"/><stop offset=".8" stop-color="#8f5bff"/><stop offset="1" stop-color="#2ef2ff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path class="hw hw1" d="M-140 200 C 60 120, 200 268, 400 184 S 680 78, 880 170 S 1220 272, 1580 148" stroke="url(#hw1)"/>
+        <path class="hw hw2" d="M-140 150 C 120 230, 280 84, 500 150 S 810 252, 1030 158 S 1350 68, 1580 176" stroke="url(#hw2)"/>
+      </svg>
       <div>
         <div class="badges">
           <span class="badge cy">PURE MOONBIT AUDIO ENGINE</span>
@@ -94,12 +108,16 @@
         </div>
         <div class="deck-body">
           <div class="ctl">
-            <div class="row"><span>GainEffect.gain</span><b id="homeGainV">0.70</b></div>
+            <div class="row"><span>GainEffect</span><b id="homeGainV">0.70</b></div>
             <input id="homeGain" type="range" min="10" max="100" value="70" aria-label="Gain">
           </div>
           <div class="ctl">
-            <div class="row"><span>LowpassEffect.cutoff</span><b id="homeCutV">0.26</b></div>
+            <div class="row"><span>LowpassEffect</span><b id="homeCutV">0.26</b></div>
             <input id="homeCut" type="range" min="4" max="96" value="26" aria-label="Cutoff">
+          </div>
+          <div class="ctl">
+            <div class="row"><span>Source X</span><b id="homePanV">+0.8 m</b></div>
+            <input id="homePan" type="range" min="-100" max="100" value="25" aria-label="Source X">
           </div>
           <div class="padbox">
             <div class="cap"><span data-zh="步进脉冲 · 编码 → 效果链 → 声像">STEP PULSE · codec → fx → pan</span><span id="homeStep">STEP 01</span></div>

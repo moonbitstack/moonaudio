@@ -496,7 +496,7 @@ html[data-skin="daw"] .control-grid .ctl{background:var(--well2)}
 html[data-skin="daw"] .demo-actions button{border:1px solid var(--line-hi);border-radius:4px;box-shadow:0 2px 0 var(--hard);background:linear-gradient(180deg,var(--panel),var(--panel2));color:var(--ink-soft);font-weight:700;font-size:9px}
 html[data-skin="daw"] .demo-actions button:active{transform:translateY(1px)}
 .demo-actions button[aria-pressed="true"]{background:var(--hot);color:#fff;border-color:var(--hot);box-shadow:2px 2px 0 var(--sun)}
-.demo-readout{margin-top:12px;border:1px solid var(--code-line);border-radius:8px;background:var(--code-bg);padding:12px 13px;font:600 11px/1.7 var(--mono);color:var(--code-ink);overflow-x:auto}
+.demo-readout{margin-top:12px;border:1px solid var(--code-line);border-radius:8px;background:var(--code-bg);padding:12px 13px;font:600 11px/1.7 var(--mono);color:var(--code-ink);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 .demo-readout .k{color:var(--code-key)}
 .demo-readout .s{color:var(--code-str)}
 .demo-readout .c{color:var(--code-com)}
@@ -585,6 +585,53 @@ html[data-skin="daw"] .sig{border-radius:4px}
 html[data-skin="daw"] .foot .links a{border-radius:4px;background:linear-gradient(180deg,var(--panel),var(--panel2));border-color:var(--line-hi)}
 .foot .legal{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font:600 9px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 
+/* sound-wave energy: flowing hero ribbons, warm bloom, pulsing pads */
+html[data-skin="heat"] body::after{
+  content:"";position:fixed;inset:-25%;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(36% 32% at 82% 12%, var(--glow-hot), transparent 70%),
+    radial-gradient(32% 30% at 10% 26%, var(--glow-cyan), transparent 70%),
+    radial-gradient(42% 34% at 50% 96%, var(--glow-orange), transparent 70%);
+  animation:heat-roll 16s ease-in-out infinite alternate;
+}
+@keyframes heat-roll{
+  0%{transform:translate3d(-2%,-1%,0) scale(1)}
+  100%{transform:translate3d(2%,2.5%,0) scale(1.08)}
+}
+.hero{position:relative;isolation:isolate}
+.hero > div{position:relative;z-index:1}
+.hero-wave{position:absolute;left:50%;top:-24px;width:150%;height:calc(100% + 70px);transform:translateX(-50%);z-index:-1;pointer-events:none;overflow:visible;opacity:.6}
+.hero-wave .hw{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:88 26;filter:drop-shadow(0 0 10px color-mix(in srgb, var(--hot) 40%, transparent))}
+.hero-wave .hw1{animation:wave-flow 16s linear infinite}
+.hero-wave .hw2{stroke-width:1.5;opacity:.65;animation:wave-flow-rev 22s linear infinite}
+@keyframes wave-flow{to{stroke-dashoffset:-912px}}
+@keyframes wave-flow-rev{to{stroke-dashoffset:684px}}
+html[data-skin="daw"] .hero-wave{opacity:.2}
+html[data-skin="daw"] .hero-wave .hw{filter:none;stroke-dasharray:26 18;animation-duration:46s}
+html[data-skin="heat"] .card{transition:transform .2s ease, box-shadow .2s ease}
+html[data-skin="heat"] .card:hover{transform:rotate(0deg) translateY(-6px);box-shadow:8px 10px 0 var(--c,var(--hot))}
+html[data-skin="heat"][data-theme="light"] .card:hover{box-shadow:8px 10px 0 var(--hard)}
+
+/* deck screen: rotating heat sweep behind the live canvas */
+.screen{isolation:isolate;background:
+  radial-gradient(120% 95% at 50% 112%, color-mix(in srgb,var(--hot) 22%,transparent), transparent 62%),
+  radial-gradient(90% 85% at 8% 0%, color-mix(in srgb,var(--cyan) 16%,transparent), transparent 55%),
+  var(--code-bg)}
+.screen::before{content:"";position:absolute;inset:-45%;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:.45;
+  background:conic-gradient(from 0deg, transparent 0 52%, color-mix(in srgb,var(--hot) 34%,transparent) 68%, color-mix(in srgb,var(--sun) 26%,transparent) 77%, transparent 90%);
+  animation:screen-spin 9s linear infinite}
+@keyframes screen-spin{to{transform:rotate(360deg)}}
+.screen canvas{position:relative;z-index:1;height:196px}
+.screen .corner,.screen .corner2,.screen .corner3,.screen .corner4{z-index:2}
+html[data-skin="daw"] .screen::before{animation:none;opacity:.16}
+#homeDeck .deck-body{grid-template-columns:repeat(3,minmax(0,1fr))}
+#homeDeck .ctl .row{letter-spacing:.05em;font-size:8.5px}
+#homeDeck .ctl .row b{font-size:15px}
+
+.pad{transition:transform .09s ease, box-shadow .12s ease, background .12s ease}
+.pad.on{box-shadow:0 0 12px color-mix(in srgb,var(--sun) 32%,transparent)}
+.pad.hit{transform:scale(1.16);box-shadow:0 0 16px var(--sun), 0 0 34px var(--hot), inset 0 0 10px rgba(255,255,255,.45)}
+
 /* responsive */
 @media (max-width:1040px){
   .api-layout{grid-template-columns:200px minmax(0,1fr);gap:18px}
@@ -624,11 +671,13 @@ html[data-skin="daw"] .foot .links a{border-radius:4px;background:linear-gradien
   .section-head h2{font-size:clamp(24px,7vw,34px)}
   .page-title{font-size:clamp(38px,12vw,60px)}
   .screen canvas{height:140px}
+  #homeDeck .deck-body{grid-template-columns:1fr}
   .slot{height:42px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .topstrip .tick,.band .track{animation:none}
   .deck-head .live i{animation:none}
+  html[data-skin="heat"] body::after,.hero-wave .hw,.screen::before{animation:none !important}
   *{transition:none !important}
 }

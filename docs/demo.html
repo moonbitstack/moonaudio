@@ -70,12 +70,12 @@
     <section class="page-hero">
       <span class="eyebrow" data-zh="工作台 · 由本库现编的 JavaScript 驱动">WORKBENCH · DRIVEN BY THE LIBRARY COMPILED TO JAVASCRIPT</span>
       <h1 class="page-title">Audio <span>workbench</span></h1>
-      <p class="page-lede" data-zh="正弦声部经过 <code>GainEffect</code> 与 <code>LowpassEffect</code>，再由 <code>spatialize_3d</code> 折叠成立体声；同时可以直接玩 PCM16 WAV 往返与三种输出接收端。页面里的每个数字都由 <code>src/examples/browser</code> 编出的 <code>docs/engine/moonaudio.js</code> 现场算出，WebAudio 只负责播放库算出的左右声道样本。">A sine voice runs through <code>GainEffect</code> and <code>LowpassEffect</code>, then <code>spatialize_3d</code> folds it to stereo; PCM16 WAV round-trips and the three output sinks sit alongside. Every number comes live from <code>docs/engine/moonaudio.js</code> compiled from <code>src/examples/browser</code>; WebAudio only plays the left and right samples the library computed.</p>
+      <p class="page-lede" data-zh="五阶谐波声部经过 <code>GainEffect</code> 与 <code>LowpassEffect</code>，再由 <code>spatialize_3d</code> 折叠成立体声；同时可以直接玩 PCM16 WAV 往返与三种输出接收端。页面里的每个数字都由 <code>src/examples/browser</code> 编出的 <code>docs/engine/moonaudio.js</code> 现场算出，WebAudio 只负责播放库算出的左右声道样本。">A five-partial harmonic voice runs through <code>GainEffect</code> and <code>LowpassEffect</code>, then <code>spatialize_3d</code> folds it to stereo; PCM16 WAV round-trips and the three output sinks sit alongside. Every number comes live from <code>docs/engine/moonaudio.js</code> compiled from <code>src/examples/browser</code>; WebAudio only plays the left and right samples the library computed.</p>
     </section>
 
     <div class="demo-grid">
       <section class="demo-panel" style="--c:var(--hot);grid-column:1/-1" aria-label="Live audio chain">
-        <div class="panel-title"><b>Live chain · sine → Mixer → spatialize_3d</b><span>@moonaudio · @spatial</span></div>
+        <div class="panel-title"><b>Live chain · harmonic voice → Mixer → spatialize_3d</b><span>@moonaudio · @spatial</span></div>
         <div class="screen">
           <canvas id="benchScope" width="900" height="300"></canvas>
           <span class="corner">L / R WAVE</span>
@@ -99,12 +99,12 @@
         </div>
         <div class="three" style="margin-top:10px">
           <div class="ctl">
-            <div class="row"><span>Source X</span><b id="bXV">+3.0 m</b></div>
-            <input id="bX" type="range" min="-100" max="100" value="30" aria-label="Source X">
+            <div class="row"><span>Source X</span><b id="bXV">+0.8 m</b></div>
+            <input id="bX" type="range" min="-100" max="100" value="8" aria-label="Source X">
           </div>
           <div class="ctl">
-            <div class="row"><span>Source Z</span><b id="bZV">0.0 m</b></div>
-            <input id="bZ" type="range" min="-100" max="100" value="0" aria-label="Source Z">
+            <div class="row"><span>Source Z</span><b id="bZV">+1.8 m</b></div>
+            <input id="bZ" type="range" min="-100" max="100" value="18" aria-label="Source Z">
           </div>
           <div class="ctl" style="display:flex;flex-direction:column;justify-content:center;gap:8px">
             <button class="btn primary" id="bPlay" type="button" aria-pressed="false">▶ Play audio</button>

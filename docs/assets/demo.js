@@ -15,60 +15,232 @@ function getApi() {
 }
 const csv = (s) => (s ? s.split(",").map(Number) : []);
 const cssVar = (name, fallback) => getComputedStyle(root).getPropertyValue(name).trim() || fallback;
+const preferStill = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function drawTraces(canvas, left, right, emptyText) {
-  const ctx = canvas.getContext("2d");
+function withAlpha(color, alpha) {
+  const c = String(color).trim();
+  if (c.startsWith("#")) {
+    const h = c.length === 4 ? "#" + c[1] + c[1] + c[2] + c[2] + c[3] + c[3] : c;
+    if (h.length === 7) {
+      const r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16);
+      return `rgba(${r},${g},${b},${Math.max(0, Math.min(1, alpha))})`;
+    }
+  }
+  return c;
+}
+
+/* ---------------------------- canvas painter ---------------------------- */
+
+const canvasState = new WeakMap();
+
+function spectrumOf(left, right) {
+  const n = Math.min(left.length, right.length, 480);
+  const bands = 32;
+  const sr = 48000;
+  const mags = new Array(bands).fill(0);
+  for (let b = 0; b < bands; b++) {
+    const f = 70 * Math.pow(4200 / 70, b / (bands - 1));
+    const w = (2 * Math.PI * f) / sr;
+    let re = 0, im = 0;
+    for (let i = 0; i < n; i++) {
+      const s = (left[i] || 0) + (right[i] || 0);
+      const win = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / Math.max(1, n - 1));
+      re += s * win * Math.cos(w * i);
+      im += s * win * Math.sin(w * i);
+    }
+    mags[b] = Math.min(1, Math.sqrt(re * re + im * im) / (n * 0.3));
+  }
+  return mags.map((v, i) => Math.max(v, (mags[i - 1] || 0) * 0.4, (mags[i + 1] || 0) * 0.4));
+}
+
+function prepareCanvas(canvas) {
   const rect = canvas.getBoundingClientRect();
-  const w = Math.max(120, Math.round(rect.width)), h = Math.max(80, Math.round(rect.height));
+  const w = Math.max(140, Math.round(rect.width)), h = Math.max(90, Math.round(rect.height));
   const dpr = window.devicePixelRatio || 1;
   if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
   }
+  const ctx = canvas.getContext("2d");
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+function paintCanvas(canvas, ts) {
+  const st = canvasState.get(canvas);
+  if (!st) return;
+  const { ctx, w, h } = prepareCanvas(canvas);
   ctx.clearRect(0, 0, w, h);
-  const cyan = cssVar("--cyan", "#2ef2ff"), hot = cssVar("--hot", "#ff2fa0"), line = "rgba(255,255,255,.08)";
-  ctx.strokeStyle = line;
+  const cyan = cssVar("--cyan", "#2ef2ff"), hot = cssVar("--hot", "#ff2fa0"), sun = cssVar("--sun", "#ffe14d");
+  const acid = cssVar("--acid", "#b8ff2e"), violet = cssVar("--violet", "#8f5bff");
+  const t = st.started ? (ts - st.started) / 1000 : 0;
+  const beatT = (t % 0.46) / 0.46;
+  const beat = Math.pow(1 - beatT, 3);
+  const mid = h / 2;
+
+  // heat bloom behind the wave
+  const bx = w * 0.5 + Math.sin(t * 0.55) * w * 0.07;
+  const bloom = ctx.createRadialGradient(bx, mid, 0, bx, mid, Math.max(w, h) * 0.62);
+  bloom.addColorStop(0, withAlpha(hot, 0.16 + 0.1 * beat));
+  bloom.addColorStop(0.45, withAlpha(violet, 0.07));
+  bloom.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = bloom;
+  ctx.fillRect(0, 0, w, h);
+
+  // graticule
+  ctx.strokeStyle = "rgba(255,255,255,.07)";
   ctx.lineWidth = 1;
-  for (let x = 0; x < w; x += Math.max(26, w / 16)) {
+  for (let x = 0; x < w; x += Math.max(28, w / 15)) {
     ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
   }
   for (let i = 1; i < 4; i++) {
     const y = (h * i) / 4;
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
   }
-  ctx.strokeStyle = "rgba(255,255,255,.16)";
-  ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
-  if (!left || !left.length) {
-    ctx.fillStyle = "rgba(255,255,255,.55)";
+  ctx.strokeStyle = "rgba(255,255,255,.2)";
+  ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(w, mid); ctx.stroke();
+
+  // pulsating shock rings
+  for (let k = 0; k < 2; k++) {
+    const p = ((t / 0.92) + k * 0.5) % 1;
+    const r = 14 + p * Math.min(w, h) * 0.62;
+    ctx.beginPath();
+    ctx.ellipse(bx, mid, r, r * 0.52, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = withAlpha(k === 0 ? hot : cyan, (1 - p) * 0.32);
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+  }
+
+  // rising embers
+  for (let i = 0; i < 16; i++) {
+    const seed = Math.sin(i * 12.9898 + 4.1) * 43758.5453;
+    const f = seed - Math.floor(seed);
+    const speed = 0.11 + 0.2 * f;
+    const p = ((t * speed + f) % 1);
+    const x = w * (0.08 + 0.84 * ((f * 7.13) % 1)) + Math.sin(t * 1.4 + i) * 8;
+    const y = h * (0.98 - p * 0.9);
+    const a = Math.sin(p * Math.PI) * (preferStill() ? 0.35 : 0.75);
+    ctx.beginPath();
+    ctx.arc(x, y, 1.1 + 1.9 * f, 0, Math.PI * 2);
+    ctx.fillStyle = withAlpha([sun, hot, cyan][i % 3], a);
+    ctx.shadowColor = [sun, hot, cyan][i % 3];
+    ctx.shadowBlur = 10;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  if (!st.left || !st.left.length) {
+    ctx.fillStyle = "rgba(255,255,255,.62)";
     ctx.font = "600 11px ui-monospace, monospace";
     ctx.textAlign = "center";
-    ctx.fillText(emptyText || "live module not built in this preview", w / 2, h / 2 - 6);
+    ctx.fillText(st.empty || "live module not built in this preview", w / 2, mid - 6);
     return;
   }
-  const n = left.length;
+
+  const left = st.left, right = st.right || st.left, n = left.length;
   let peak = 1e-6;
-  for (let i = 0; i < n; i++) {
-    peak = Math.max(peak, Math.abs(left[i]), Math.abs(right[i] || 0));
-  }
-  const scale = (h * 0.4) / peak;
-  const trace = (arr, color, alpha) => {
-    ctx.beginPath();
-    ctx.strokeStyle = color;
-    ctx.globalAlpha = alpha;
-    ctx.lineWidth = 2;
-    ctx.lineJoin = "round";
-    for (let i = 0; i < n; i++) {
-      const x = (i / (n - 1)) * w;
-      const y = h / 2 - (arr[i] || 0) * scale;
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(left[i]), Math.abs(right[i] || 0));
+  const scale = (h * 0.34) / peak;
+
+  // spectrum bars around the centre line (from the real samples)
+  if (st.mags) {
+    const bands = st.mags.length, step = w / bands;
+    for (let b = 0; b < bands; b++) {
+      const m = st.mags[b];
+      const shimmer = 0.72 + 0.28 * Math.sin(t * 4.6 + b * 0.7);
+      const amp = h * (0.03 + 0.24 * Math.pow(m, 0.55) * shimmer + 0.055 * beat * Math.exp(-Math.pow((b / bands - ((t * 0.42) % 1)) * 2.6, 2)));
+      const x = b * step + 1;
+      const bw = Math.max(1.5, step - 2);
+      const grad = ctx.createLinearGradient(0, mid - amp, 0, mid + amp);
+      grad.addColorStop(0, withAlpha(sun, 0.55));
+      grad.addColorStop(0.5, withAlpha(hot, 0.42));
+      grad.addColorStop(1, withAlpha(violet, 0.35));
+      ctx.fillStyle = grad;
+      ctx.globalAlpha = 0.5;
+      ctx.fillRect(x, mid - amp, bw, amp * 2);
+      ctx.globalAlpha = 1;
     }
+  }
+
+  function trace(arr, colorA, colorB, lineWidth) {
+    if (!arr || !arr.length) return;
+    const path = () => {
+      ctx.beginPath();
+      for (let i = 0; i < arr.length; i++) {
+        const x = (i / (arr.length - 1)) * w;
+        const wobble = 1 + 0.035 * Math.sin(t * 7 + i * 0.05);
+        const y = mid - (arr[i] || 0) * scale * wobble;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+    };
+    // filled heat haze under the wave
+    path();
+    ctx.lineTo(w, mid); ctx.lineTo(0, mid); ctx.closePath();
+    const fill = ctx.createLinearGradient(0, 0, 0, h);
+    fill.addColorStop(0, withAlpha(colorB, 0.02));
+    fill.addColorStop(0.5, withAlpha(colorB, 0.16));
+    fill.addColorStop(1, withAlpha(colorB, 0.02));
+    ctx.fillStyle = fill;
+    ctx.fill();
+    // glow pass
+    const stroke = ctx.createLinearGradient(0, 0, w, 0);
+    stroke.addColorStop(0, colorA);
+    stroke.addColorStop(0.55, colorB);
+    stroke.addColorStop(1, colorA);
+    path();
+    ctx.strokeStyle = stroke;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.lineWidth = lineWidth;
+    ctx.shadowColor = colorB;
+    ctx.shadowBlur = 16 + 8 * beat;
+    ctx.globalAlpha = 0.95;
     ctx.stroke();
+    ctx.shadowBlur = 0;
     ctx.globalAlpha = 1;
+  }
+
+  trace(right, hot, sun, 2.6);
+  trace(left, cyan, acid, 2.4);
+
+  // bright peak beads on both channels
+  const bead = (arr, color) => {
+    if (!arr || !arr.length) return;
+    let at = 0;
+    for (let i = 0; i < arr.length; i++) if (Math.abs(arr[i]) > Math.abs(arr[at])) at = i;
+    const x = (at / (arr.length - 1)) * w;
+    const y = mid - arr[at] * scale;
+    ctx.beginPath();
+    ctx.arc(x, y, 2.6 + 1.4 * beat, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 18;
+    ctx.fill();
+    ctx.shadowBlur = 0;
   };
-  trace(right, hot, 0.85);
-  trace(left, cyan, 0.95);
+  bead(right, sun);
+  bead(left, acid);
 }
+
+function drawTraces(canvas, left, right, emptyText) {
+  if (!left || !left.length) {
+    canvasState.set(canvas, { left: null, right: null, mags: null, empty: emptyText || "", started: performance.now() });
+  } else {
+    canvasState.set(canvas, {
+      left, right: right || left, mags: spectrumOf(left, right || left), started: performance.now(),
+    });
+  }
+  paintCanvas(canvas, performance.now());
+}
+
+(function animateCanvases() {
+  if (!preferStill()) {
+    for (const c of $$(".screen canvas")) {
+      if (canvasState.has(c)) paintCanvas(c, performance.now());
+    }
+  }
+  requestAnimationFrame(animateCanvases);
+})();
 
 /* ------------------------------ home ------------------------------ */
 async function initHome() {
@@ -95,15 +267,16 @@ async function initHome() {
     if (st) st.textContent = "STEP " + String(step + 1).padStart(2, "0");
   }, 230);
 
-  const g = $("#homeGain"), c = $("#homeCut");
+  const g = $("#homeGain"), c = $("#homeCut"), pan = $("#homePan");
   const fill = (el) => el.style.setProperty("--f", ((el.value - el.min) / (el.max - el.min) * 100) + "%");
   const setNote = (txt) => { const n = $("#homeEngineNote"); if (n) n.textContent = txt; };
 
   async function renderHome() {
-    const gain = +g.value / 100, cut = +c.value / 100;
-    fill(g); fill(c);
+    const gain = +g.value / 100, cut = +c.value / 100, sx = (+pan.value / 100) * 3.0;
+    [g, c, pan].forEach(fill);
     $("#homeGainV").textContent = gain.toFixed(2);
     $("#homeCutV").textContent = cut.toFixed(2);
+    $("#homePanV").textContent = (sx >= 0 ? "+" : "") + sx.toFixed(1) + " m";
     $("#homeRoute").textContent = "GAIN " + gain.toFixed(2) + " · CUTOFF " + cut.toFixed(2);
     const api = await getApi();
     if (!api) {
@@ -113,13 +286,13 @@ async function initHome() {
       drawTraces(scope, null, null, T("live module not built in this preview", "本地预览未构建实时模块"));
       return;
     }
-    const r = JSON.parse(api.demo_render(440, gain, cut, 2.0, 0.0, 420));
+    const r = JSON.parse(api.demo_render(440, gain, cut, sx, 1.6, 460));
     $("#homeLR").textContent = "L " + r.lg.toFixed(2) + " · R " + r.rg.toFixed(2);
-    setNote(T("Waveform computed live by moonaudio compiled to JavaScript — 440 Hz voice, source at x = 2 m.",
-      "波形由编译成 JavaScript 的 moonaudio 实时算出——440 Hz 声部，声源 x = 2 m。"));
+    setNote(T("Live waveform: 440 Hz five-partial voice through Mixer (Gain + Lowpass) and spatialize_3d, computed by moonaudio compiled to JavaScript.",
+      "实时波形：440 Hz 五阶谐波声部穿过 Mixer（增益 + 低通）与 spatialize_3d，由编译成 JavaScript 的 moonaudio 现算。"));
     drawTraces(scope, csv(r.left), csv(r.right));
   }
-  [g, c].forEach((el) => el.addEventListener("input", renderHome));
+  [g, c, pan].forEach((el) => el.addEventListener("input", renderHome));
   renderHome();
 
   /* container sniffer */
@@ -250,12 +423,12 @@ async function initBench() {
       drawTraces(scope, null, null, T("live module not built in this preview", "本地预览未构建实时模块"));
       return;
     }
-    const r = JSON.parse(api.demo_render(v.freq, v.gain, v.cut, v.sx, v.sz, 420));
+    const r = JSON.parse(api.demo_render(v.freq, v.gain, v.cut, v.sx, v.sz, 460));
     drawTraces(scope, csv(r.left), csv(r.right));
     $("#bReadout").innerHTML =
       `<span class="k">spatialize_3d</span> → lg <b>${r.lg.toFixed(4)}</b> · rg <b>${r.rg.toFixed(4)}</b>\n` +
-      `<span class="k">Mixer</span> GainEffect(${v.gain.toFixed(2)}) → LowpassEffect(${v.cut.toFixed(2)}) · <span class="s">${r.frames} frames</span>\n` +
-      `<span class="c">// 48 kHz sine voice through the compiled library; both channels drawn above</span>`;
+      `<span class="k">Mixer</span> 5 partials → GainEffect(${v.gain.toFixed(2)}) → LowpassEffect(${v.cut.toFixed(2)}) · <span class="s">${r.frames} frames</span>\n` +
+      `<span class="c">// 48 kHz harmonic voice through the compiled library; both channels drawn above</span>`;
     if (playing && restart) await startSource();
   }
 

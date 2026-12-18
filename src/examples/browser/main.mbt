@@ -142,8 +142,9 @@ pub fn demo_spatial(
 }
 
 ///|
-/// Run a sine voice through Mixer (GainEffect + LowpassEffect) and fold the
-/// resulting mono stream into stereo with the gains from `spatialize_3d`.
+/// Run a five-partial harmonic voice through Mixer (GainEffect + LowpassEffect)
+/// and fold the resulting mono stream into stereo with the gains from
+/// `spatialize_3d`.
 #export_name("demo_render")
 pub fn demo_render(
   freq : Double,
@@ -153,18 +154,27 @@ pub fn demo_render(
   src_z : Double,
   frames : Int32,
 ) -> String {
-  let voice : Array[Double] = []
+  let harmonics : Array[Double] = [0.55, 0.24, 0.14, 0.09, 0.06]
+  let voices : Array[Array[Double]] = []
   let sr = 48000.0
-  let mut i = 0
-  while i < frames {
-    let t = i.to_double() / sr
-    voice.push(0.8 * @math.sin(2.0 * 3.141592653589793 * freq * t))
-    i += 1
+  let two_pi = 2.0 * 3.141592653589793
+  let mut h = 0
+  while h < harmonics.length() {
+    let partial : Array[Double] = []
+    let k = (h + 1).to_double()
+    let mut i = 0
+    while i < frames {
+      let t = i.to_double() / sr
+      partial.push(harmonics[h] * @math.sin(k * two_pi * freq * t + k * 0.35))
+      i += 1
+    }
+    voices.push(partial)
+    h += 1
   }
   let mixer = @spatial.Mixer::new()
   mixer.add_effect(@spatial.GainEffect::new(gain))
   mixer.add_effect(@spatial.LowpassEffect::new(cutoff))
-  let mono = mixer.mix([voice])
+  let mono = mixer.mix(voices)
   let (lg, rg) = @moonaudio.spatialize((0.0, 0.0, 0.0), (src_x, 0.0, src_z))
   let left : Array[Double] = []
   let right : Array[Double] = []
