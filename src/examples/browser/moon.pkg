@@ -1,0 +1,14 @@
+// The site's engine: moonaudio compiled to JavaScript for the browser demos.
+// Every number the page shows comes from the library functions below.
+pkgtype(kind: "foreign_library")
+
+supported_targets = "js"
+
+import {
+  "moonbitlang/core/math",
+  "moonbitstack/moonaudio",
+  "moonbitstack/moonaudio/out",
+  "moonbitstack/moonaudio/spatial",
+  "moonbitstack/moonaudio/spec",
+  "moonbitstack/moonsync",
+}

@@ -38,6 +38,7 @@ fn clamp_pcm(v : Double) -> Int32 {
 }
 
 ///|
+/// Identify the container kind from the first bytes of `data`.
 pub fn sniff_container(data : BytesView) -> @spec.ContainerKind {
   if data.length() >= 12 &&
     data[0] == b'R' &&
@@ -76,6 +77,7 @@ pub fn sniff_container(data : BytesView) -> @spec.ContainerKind {
 }
 
 ///|
+/// Encode `buf` as a 16-bit PCM RIFF/WAVE byte stream.
 pub fn encode_wav_pcm16(buf : @spec.AudioBuffer) -> Bytes {
   let sr = buf.format.sample_rate
   let ch = buf.format.channels
@@ -117,6 +119,10 @@ pub fn encode_wav_pcm16(buf : @spec.AudioBuffer) -> Bytes {
 }
 
 ///|
+/// Decode a 16-bit PCM RIFF/WAVE stream into an `AudioBuffer`.
+///
+/// Returns `Err` when `data` is not RIFF/WAVE, is truncated, or uses a format
+/// other than 16-bit linear PCM.
 pub fn decode_wav_pcm16(data : BytesView) -> Result[@spec.AudioBuffer, String] {
   match sniff_container(data) {
     @spec.ContainerKind::Wav => ()

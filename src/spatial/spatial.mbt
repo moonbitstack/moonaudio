@@ -1,10 +1,13 @@
 ///|
+/// Multiplies each sample by a fixed linear gain.
 #derive(Eq, Debug)
 pub(all) struct GainEffect {
+  /// Linear amplitude multiplier.
   gain : Double
 }
 
 ///|
+/// Create a gain effect with the given linear multiplier.
 pub fn GainEffect::new(gain : Double) -> GainEffect {
   { gain, }
 }
@@ -19,13 +22,17 @@ pub impl @spec.EffectNode for GainEffect with fn process(self, input) {
 }
 
 ///|
+/// A second-order biquad low-pass effect backed by `moondsp/filter`.
 #derive(Eq, Debug)
 pub(all) struct LowpassEffect {
+  /// Normalised cutoff frequency (fraction of the sample rate).
   norm_cutoff : Double
+  /// Biquad quality factor.
   q : Double
 }
 
 ///|
+/// Create a low-pass effect at `norm_cutoff` with quality factor `q`.
 pub fn LowpassEffect::new(
   norm_cutoff : Double,
   q~ : Double = 0.7071,
@@ -76,21 +83,26 @@ pub fn spatialize_3d(
 }
 
 ///|
+/// A voice bus: sums any number of voice buffers, then runs the effect chain.
 pub(all) struct Mixer {
+  /// Effects applied in insertion order after the voices are summed.
   effects : Array[&@spec.EffectNode]
 }
 
 ///|
+/// Create an empty mixer with no effects.
 pub fn Mixer::new() -> Mixer {
   { effects: [], }
 }
 
 ///|
+/// Append an effect to the end of the chain.
 pub fn Mixer::add_effect(self : Mixer, node : &@spec.EffectNode) -> Unit {
   self.effects.push(node)
 }
 
 ///|
+/// Sum all voices up to the longest voice length, then process through each effect.
 pub fn Mixer::mix(self : Mixer, voices : Array[Array[Double]]) -> Array[Double] {
   let mut max_len = 0
   for v in voices {
