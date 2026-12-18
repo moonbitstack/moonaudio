@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="moonaudio">
+  <defs>
+    <linearGradient id="ma-day-tile" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe96b"/>
+      <stop offset=".5" stop-color="#ffbe2e"/>
+      <stop offset="1" stop-color="#ff8a1a"/>
+    </linearGradient>
+    <linearGradient id="ma-day-ring" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#180c28"/>
+      <stop offset="1" stop-color="#180c28"/>
+    </linearGradient>
+    <linearGradient id="ma-day-wave" x1="11" y1="32" x2="53" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a1038"/>
+      <stop offset=".45" stop-color="#4a0d3a"/>
+      <stop offset=".85" stop-color="#180c28"/>
+    </linearGradient>
+    <radialGradient id="ma-day-bloom" cx="32" cy="32" r="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff6c8" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#ffe14d" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ffe14d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#ma-day-tile)"/>
+  <rect x="2.8" y="2.8" width="58.4" height="58.4" rx="14.3" fill="url(#ma-day-bloom)"/>
+  <rect x="2.9" y="2.9" width="58.2" height="58.2" rx="14.2" stroke="url(#ma-day-ring)" stroke-width="2.4"/>
+  <path d="M9.6 32L15.6 32L19.2 24.6L22 39L30.6 10.4L34.2 53.8L40 21.6L43.8 38.8L48.2 32L54.4 32" stroke="url(#ma-day-wave)" stroke-opacity=".22" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M9.6 32L15.6 32L19.2 24.6L22 39L30.6 10.4L34.2 53.8L40 21.6L43.8 38.8L48.2 32L54.4 32" stroke="url(#ma-day-wave)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

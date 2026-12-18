@@ -628,7 +628,7 @@ def chrome(nav_current: str) -> str:
   </div>
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="38" height="38">MOON<em>AUDIO</em></a>
+      <a class="brand" href="index.html"><img class="logo-night" src="assets/logo.svg" alt="" width="38" height="38"><img class="logo-day" src="assets/logo-day.svg" alt="" width="38" height="38">MOON<em>AUDIO</em></a>
       <nav class="nav-links" aria-label="Primary">
         {link("index.html", "home", "Home", "主页")}
         {link("guide.html", "guide", "Guide", "指南")}
@@ -638,7 +638,7 @@ def chrome(nav_current: str) -> str:
       <div class="tools">
         <button class="tool-btn" id="langBtn" type="button">中文</button>
         <details class="menu" id="themeMenu">
-          <summary class="tool-btn">{SUN_ICON}<span data-zh="主题">Theme</span></summary>
+          <summary class="tool-btn" aria-label="Theme">{SUN_ICON}<span data-zh="主题">Theme</span></summary>
           <div class="menu-pop">
             <div class="menu-title" data-zh="主题模式">Theme mode</div>
             <button class="opt" type="button" data-mode="system">System <small data-zh="跟随系统">Follow OS</small></button>
@@ -670,7 +670,7 @@ def footer() -> str:
   <div class="wrap">
     <div class="row">
       <div>
-        <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="30">MOON<em>AUDIO</em></a>
+        <a class="brand" href="index.html"><img class="logo-night" src="assets/logo.svg" alt="" width="30" height="30"><img class="logo-day" src="assets/logo-day.svg" alt="" width="30" height="30">MOON<em>AUDIO</em></a>
         <p class="tagline" data-zh="纯 MoonBit 音频编解码、效果链混音、3D 空间化与输出接收端。Apache-2.0。">Pure MoonBit audio codecs, effect-chain mixing, 3D spatialisation and output sinks. Apache-2.0.</p>
       </div>
       <div class="links">

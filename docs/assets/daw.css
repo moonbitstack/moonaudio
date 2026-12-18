@@ -28,7 +28,7 @@ html[data-theme="light"]{
   --d-sb:var(--d-amber);
 }
 *{box-sizing:border-box}
-html,body{margin:0;color:var(--d-ink);font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:hidden}
+html,body{margin:0;color:var(--d-ink);font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:hidden;overflow-x:clip}
 html,button,input,textarea,select{font-variant-ligatures:no-contextual}
 html,body{-webkit-user-select:none;user-select:none}
 pre,code,.dw-select,input,textarea{-webkit-user-select:text;user-select:text}
@@ -76,8 +76,11 @@ html[data-theme="light"] .app{background:linear-gradient(180deg,#f6f2e8,#ece7da)
 .menubar .lights{display:flex;gap:6px}
 .menubar .lights i{width:9px;height:9px;border-radius:50%;background:#c96a5a;display:block}
 .menubar .lights i:nth-child(2){background:#c9a55a}.menubar .lights i:nth-child(3){background:#6fb37a}
-.dw-brand{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:var(--d-ink);text-decoration:none;letter-spacing:.01em}
-.dw-brand img{width:20px;height:20px;display:block}
+.dw-brand{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14px;color:var(--d-ink);text-decoration:none;letter-spacing:.01em}
+.dw-brand img{width:22px;height:22px;display:block}
+.dw-brand .logo-day{display:none}
+html[data-theme="light"] .dw-brand .logo-day{display:block}
+html[data-theme="light"] .dw-brand .logo-night{display:none}
 .dw-proj{font:600 10px/1 var(--d-mono,ui-monospace,monospace);letter-spacing:.06em;color:var(--d-dim);border:1px solid var(--d-edge);padding:5px 7px;border-radius:4px;background:var(--d-well2)}
 .dw-chip{font:600 9.5px/1 var(--d-mono,ui-monospace,monospace);letter-spacing:.08em;color:var(--d-dim);border:1px solid var(--d-edge);padding:5px 7px;border-radius:4px;background:var(--d-well2);white-space:nowrap}
 .dw-chip.live{color:var(--d-green);border-color:color-mix(in srgb,var(--d-green) 45%,var(--d-edge))}

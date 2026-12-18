@@ -44,6 +44,7 @@ REQUIRED = [
     "docs/demo.html",
     "docs/api.html",
     "docs/assets/logo.svg",
+    "docs/assets/logo-day.svg",
     "docs/assets/site.css",
     "docs/assets/site.js",
     "docs/assets/demo.js",
@@ -79,6 +80,9 @@ for name in PAGES:
         ('<script src="assets/site.js"></script>', "missing shared script"),
         ('href="https://github.com/moonbitstack/moonaudio"', "missing GitHub link"),
         ("assets/logo.svg", "missing logo reference"),
+        ("assets/logo-day.svg", "missing day logo reference"),
+        ('class="logo-night"', "missing night logo class"),
+        ('class="logo-day"', "missing day logo class"),
         ("data-title-zh", "missing Chinese page title"),
         ('data-skin="heat"', "missing default skin attribute"),
         ('data-mode="scheduled"', "missing scheduled theme option"),
@@ -140,6 +144,9 @@ if daw_path.is_file():
         ('<script src="assets/site.js"></script>', "must load the shared roll/theme script"),
         ('type="module" src="assets/daw.js"', "must load its own DAW script"),
         ("assets/logo.svg", "missing logo reference"),
+        ("assets/logo-day.svg", "missing day logo reference"),
+        ('class="logo-night"', "missing night logo class"),
+        ('class="logo-day"', "missing day logo class"),
         ("data-page=\"daw\"", "missing easter page marker"),
         ("data-mode=\"system\"", "missing theme mode control"),
         ("data-mode=\"light\"", "missing day theme control"),
@@ -253,6 +260,22 @@ if api_path.is_file():
     if "<script" in api_text and "assets/site.js" not in api_text:
         fail("docs/api.html: unexpected script without shared site.js")
 
+# ---------------------------------------------------------------- logo assets
+for rel in ("docs/assets/logo.svg", "docs/assets/logo-day.svg"):
+    lp = ROOT / rel
+    if not lp.is_file():
+        fail(f"missing logo asset: {rel}")
+        continue
+    svg = read(lp)
+    if "<svg" not in svg or 'viewBox="0 0 64 64"' not in svg:
+        fail(f"{rel}: expected a 64x64 svg mark")
+    if "M9.6 32L15.6 32L19.2 24.6L22 39L30.6 10.4L34.2 53.8L40 21.6L43.8 38.8L48.2 32L54.4 32" not in svg:
+        fail(f"{rel}: waveform path drifted from the shared mark")
+night = read(ROOT / "docs/assets/logo.svg") if (ROOT / "docs/assets/logo.svg").is_file() else ""
+day = read(ROOT / "docs/assets/logo-day.svg") if (ROOT / "docs/assets/logo-day.svg").is_file() else ""
+if night and day and night == day:
+    fail("logo-day.svg must differ from the night logo")
+
 # ---------------------------------------------------------------- css checks
 css_path = DOCS / "assets" / "site.css"
 if css_path.is_file():
@@ -306,6 +329,14 @@ if css_path.is_file():
     # custom webkit scrollbar rules
     if "::-webkit-scrollbar" not in css:
         fail("site.css: custom webkit scrollbar rules missing")
+    # day/night logo pair: hidden by default, swapped on the light theme
+    for needle, why in [
+        (".brand .logo-day", "missing day-logo hide rule"),
+        ('html[data-theme="light"] .brand .logo-day', "missing day-logo show rule"),
+        ('html[data-theme="light"] .brand .logo-night', "missing night-logo hide rule"),
+    ]:
+        if needle not in css:
+            fail(f"site.css: {why}")
 
 daw_css_path = DOCS / "assets" / "daw.css"
 if daw_css_path.is_file():
@@ -325,6 +356,13 @@ if daw_css_path.is_file():
         for side in ("border-left", "border-top"):
             if side in body:
                 fail(f"assets/daw.css: rule mixes {side} with border-radius: {sel[:60]}")
+    for needle, why in [
+        (".dw-brand .logo-day", "missing day-logo hide rule"),
+        ('html[data-theme="light"] .dw-brand .logo-day', "missing day-logo show rule"),
+        ('html[data-theme="light"] .dw-brand .logo-night', "missing night-logo hide rule"),
+    ]:
+        if needle not in dc:
+            fail(f"assets/daw.css: {why}")
 
 # ---------------------------------------------------------------- wiring files
 gitignore = read(ROOT / ".gitignore") if (ROOT / ".gitignore").is_file() else ""

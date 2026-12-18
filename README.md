@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/assets/logo.svg" width="96" height="96" alt="moonaudio">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo.svg">
+    <img src="docs/assets/logo-day.svg" width="96" height="96" alt="moonaudio">
+  </picture>
 </p>
 
 <h1 align="center">moonaudio</h1>
