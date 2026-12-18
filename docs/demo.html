@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="heat" data-theme="dark" data-title-en="Workbench — moonaudio" data-title-zh="音频工作台 — moonaudio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workbench — moonaudio</title>
+<meta name="description" content="Run moonaudio in the browser: a sine voice through GainEffect and LowpassEffect, 3D equal-power panning, PCM16 WAV round-trips and the three output sinks — computed by the library compiled to JavaScript.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060c'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23ff2fa0' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%232ef2ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="chrome">
+  <div class="topstrip" aria-hidden="true">
+    <div class="tick heat-only">
+      <span>WAV <b>PCM16</b></span><span>OGG · MP3 · FLAC SNIFF</span><span>EFFECTNODE CHAIN</span><span>EQUAL-POWER 3D PAN</span><span>SPSC RING SINK</span><span>PURE MOONBIT</span><span>4 TARGETS</span>
+      <span>WAV <b>PCM16</b></span><span>OGG · MP3 · FLAC SNIFF</span><span>EFFECTNODE CHAIN</span><span>EQUAL-POWER 3D PAN</span><span>SPSC RING SINK</span><span>PURE MOONBIT</span><span>4 TARGETS</span>
+    </div>
+    <div class="daw-status daw-only">
+      <span class="lights"><i></i><i></i><i></i></span><b>moonaudio</b>
+      <span class="chip">WORKBENCH · LIVE ENGINE</span><span class="chip">48 kHz · 16-bit PCM</span><span class="chip live">● 4 TARGETS READY</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="38" height="38">MOON<em>AUDIO</em></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" data-zh="主页">Home</a>
+        <a href="guide.html" data-zh="指南">Guide</a>
+        <a href="api.html" data-zh="API 参考">API</a>
+        <a href="demo.html" aria-current="page" data-zh="工作台">Demo</a>
+      </nav>
+      <div class="tools">
+        <button class="tool-btn" id="langBtn" type="button">中文</button>
+        <details class="menu" id="themeMenu">
+          <summary class="tool-btn">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.2 3.2l1.4 1.4M11.4 11.4l1.4 1.4M12.8 3.2l-1.4 1.4M4.6 11.4l-1.4 1.4"/></svg>
+            <span data-zh="主题">Theme</span>
+          </summary>
+          <div class="menu-pop">
+            <div class="menu-title" data-zh="主题模式">Theme mode</div>
+            <button class="opt" type="button" data-mode="system">System <small data-zh="跟随系统">Follow OS</small></button>
+            <button class="opt" type="button" data-mode="light">Light <small data-zh="浅色">Light</small></button>
+            <button class="opt" type="button" data-mode="dark">Dark <small data-zh="深色">Dark</small></button>
+            <button class="opt" type="button" data-mode="scheduled">Scheduled <small>07:00–19:00</small></button>
+            <label class="tz"><span data-zh="时区 (IANA)">Timezone (IANA)</span>
+              <input id="tzInput" type="text" list="tzList" spellcheck="false" autocomplete="off" aria-label="IANA timezone">
+            </label>
+            <datalist id="tzList">
+              <option value="UTC"></option><option value="Asia/Shanghai"></option><option value="Asia/Tokyo"></option>
+              <option value="Europe/London"></option><option value="Europe/Berlin"></option><option value="America/New_York"></option>
+              <option value="America/Los_Angeles"></option><option value="Australia/Sydney"></option>
+            </datalist>
+            <p class="menu-note" data-zh="手动切换存于本次会话；刷新后回到跟随系统。">Manual choice stays for this session; a refresh returns to following the system.</p>
+          </div>
+        </details>
+        <a class="tool-btn" href="https://github.com/moonbitstack/moonaudio" target="_blank" rel="noopener" aria-label="GitHub repository">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+  </div>
+</div>
+
+<main id="main">
+  <div class="wrap">
+    <section class="page-hero">
+      <span class="eyebrow" data-zh="工作台 · 由本库现编的 JavaScript 驱动">WORKBENCH · DRIVEN BY THE LIBRARY COMPILED TO JAVASCRIPT</span>
+      <h1 class="page-title">Audio <span>workbench</span></h1>
+      <p class="page-lede" data-zh="正弦声部经过 <code>GainEffect</code> 与 <code>LowpassEffect</code>，再由 <code>spatialize_3d</code> 折叠成立体声；同时可以直接玩 PCM16 WAV 往返与三种输出接收端。页面里的每个数字都由 <code>src/examples/browser</code> 编出的 <code>docs/engine/moonaudio.js</code> 现场算出，WebAudio 只负责播放库算出的左右声道样本。">A sine voice runs through <code>GainEffect</code> and <code>LowpassEffect</code>, then <code>spatialize_3d</code> folds it to stereo; PCM16 WAV round-trips and the three output sinks sit alongside. Every number comes live from <code>docs/engine/moonaudio.js</code> compiled from <code>src/examples/browser</code>; WebAudio only plays the left and right samples the library computed.</p>
+    </section>
+
+    <div class="demo-grid">
+      <section class="demo-panel" style="--c:var(--hot);grid-column:1/-1" aria-label="Live audio chain">
+        <div class="panel-title"><b>Live chain · sine → Mixer → spatialize_3d</b><span>@moonaudio · @spatial</span></div>
+        <div class="screen">
+          <canvas id="benchScope" width="900" height="300"></canvas>
+          <span class="corner">L / R WAVE</span>
+          <span class="corner2">48 kHz · stereo gains from spatialize_3d</span>
+          <span class="corner3">cyan = left</span>
+          <span class="corner4">pink = right</span>
+        </div>
+        <div class="three" style="margin-top:12px">
+          <div class="ctl">
+            <div class="row"><span>Sine frequency</span><b id="bFreqV">440 Hz</b></div>
+            <input id="bFreq" type="range" min="110" max="880" value="440" step="10" aria-label="Frequency">
+          </div>
+          <div class="ctl">
+            <div class="row"><span>GainEffect.gain</span><b id="bGainV">0.70</b></div>
+            <input id="bGain" type="range" min="10" max="100" value="70" aria-label="Gain">
+          </div>
+          <div class="ctl">
+            <div class="row"><span>LowpassEffect.cutoff</span><b id="bCutV">0.26</b></div>
+            <input id="bCut" type="range" min="4" max="96" value="26" aria-label="Cutoff">
+          </div>
+        </div>
+        <div class="three" style="margin-top:10px">
+          <div class="ctl">
+            <div class="row"><span>Source X</span><b id="bXV">+3.0 m</b></div>
+            <input id="bX" type="range" min="-100" max="100" value="30" aria-label="Source X">
+          </div>
+          <div class="ctl">
+            <div class="row"><span>Source Z</span><b id="bZV">0.0 m</b></div>
+            <input id="bZ" type="range" min="-100" max="100" value="0" aria-label="Source Z">
+          </div>
+          <div class="ctl" style="display:flex;flex-direction:column;justify-content:center;gap:8px">
+            <button class="btn primary" id="bPlay" type="button" aria-pressed="false">▶ Play audio</button>
+            <span class="sub-note" style="margin:0" data-zh="WebAudio 只播放库算出的样本，每次调节会重新渲染 12 000 帧。">WebAudio only plays the library's samples; each change re-renders 12 000 frames.</span>
+          </div>
+        </div>
+        <div class="demo-readout" id="bReadout">Waiting for the compiled module…</div>
+        <p class="sub-note" id="bEngineNote" data-zh="如果这是本地静态预览，实时模块尚未构建；部署站点会在工作流里把 src/examples/browser 现编到 docs/engine/moonaudio.js。">If this is a local static preview, the live module has not been built yet; the deployed site compiles src/examples/browser to docs/engine/moonaudio.js in its workflow.</p>
+      </section>
+
+      <section class="demo-panel" style="--c:var(--cyan)" aria-label="WAV round-trip">
+        <div class="panel-title"><b>PCM16 WAV round-trip</b><span>@codec · encode_wav / sniff / decode_wav</span></div>
+        <div class="three">
+          <label class="field">Sample rate
+            <select id="wRate">
+              <option value="48000">48 000 Hz</option>
+              <option value="44100">44 100 Hz</option>
+              <option value="8000">8 000 Hz</option>
+            </select>
+          </label>
+          <label class="field">sample 0 ×0.001<input id="wA" type="number" value="0" min="-1000" max="1000" step="50"></label>
+          <label class="field">sample 1 ×0.001<input id="wB" type="number" value="500" min="-1000" max="1000" step="50"></label>
+        </div>
+        <div class="three" style="margin-top:10px">
+          <label class="field">sample 2 ×0.001<input id="wC" type="number" value="-500" min="-1000" max="1000" step="50"></label>
+          <label class="field">sample 3 ×0.001<input id="wD" type="number" value="250" min="-1000" max="1000" step="50"></label>
+          <label class="field">sample 4 ×0.001<input id="wE" type="number" value="-250" min="-1000" max="1000" step="50"></label>
+        </div>
+        <div class="demo-actions">
+          <button id="wRun" type="button" data-zh="编码 → 嗅探 → 解码">Encode → sniff → decode</button>
+        </div>
+        <div class="demo-readout" id="wOut">Press the button to run encode_wav → sniff → decode_wav.</div>
+        <p class="sub-note" data-zh="五个样本会被舍入并钳制为 16 位 PCM，写入 44 字节文件头加 10 字节数据的 54 字节 WAV。">Five samples are rounded and clamped to 16-bit PCM inside a 54-byte WAV: 44-byte header plus 10 bytes of data.</p>
+      </section>
+
+      <section class="demo-panel" style="--c:var(--acid)" aria-label="Output sinks">
+        <div class="panel-title"><b>Output sinks</b><span>@spec · null / ring / spsc</span></div>
+        <label class="field">Ring capacity: <b id="dCapV" style="color:var(--ink)">4</b>
+          <input id="dCap" type="range" min="1" max="8" value="4" aria-label="Capacity">
+        </label>
+        <label class="field" style="margin-top:10px">Frames offered: <b id="dFramesV" style="color:var(--ink)">5</b>
+          <input id="dFrames" type="range" min="1" max="8" value="5" aria-label="Frames offered">
+        </label>
+        <div class="demo-actions">
+          <button id="dSinkRun" type="button" data-zh="运行三种接收端">Run all three sinks</button>
+        </div>
+        <div class="demo-readout" id="dSinkOut">Press Run to call NullOutput, RingBufferOutput and SpscAudioOutput.</div>
+        <p class="sub-note" data-zh="接收端会逐个真实调用：写入、读回两帧、清空、关闭后再写入；超过容量的帧会被背压拒收。">Each sink is really exercised: write, read two frames, drain, close and write again; frames beyond capacity are refused by back-pressure.</p>
+      </section>
+    </div>
+
+    <section class="callout">
+      <h2>Read the <span>guide</span> next.</h2>
+      <a href="guide.html" data-zh="查看八步指南 ↗">Open the eight-step guide ↗</a>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="30">MOON<em>AUDIO</em></a>
+        <p class="tagline" data-zh="纯 MoonBit 音频编解码、效果链混音、3D 空间化与输出接收端。Apache-2.0。">Pure MoonBit audio codecs, effect-chain mixing, 3D spatialisation and output sinks. Apache-2.0.</p>
+      </div>
+      <div class="links">
+        <a href="https://github.com/moonbitstack/moonaudio" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonaudio" target="_blank" rel="noopener">mooncakes</a>
+        <a href="index.html">Home</a>
+        <a href="guide.html">Guide</a>
+        <a href="api.html">API</a>
+        <a href="demo.html">Demo</a>
+      </div>
+    </div>
+    <div class="legal"><span>Apache-2.0</span><span>Built with MoonBit</span></div>
+  </div>
+</footer>
+
+<script type="module" src="assets/demo.js"></script>
+</body>
+</html>

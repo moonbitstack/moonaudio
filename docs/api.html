@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="heat" data-theme="dark" data-title-en="API reference — moonaudio" data-title-zh="API 参考 — moonaudio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API reference — moonaudio</title>
+<meta name="description" content="Every public type, trait, function and constant in moonaudio, generated from each package's pkg.generated.mbti and source documentation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060c'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23ff2fa0' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%232ef2ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="chrome">
+  <div class="topstrip" aria-hidden="true">
+    <div class="tick heat-only">
+      <span>WAV <b>PCM16</b></span><span>OGG · MP3 · FLAC SNIFF</span><span>EFFECTNODE CHAIN</span><span>EQUAL-POWER 3D PAN</span><span>SPSC RING SINK</span><span>PURE MOONBIT</span><span>4 TARGETS</span>
+      <span>WAV <b>PCM16</b></span><span>OGG · MP3 · FLAC SNIFF</span><span>EFFECTNODE CHAIN</span><span>EQUAL-POWER 3D PAN</span><span>SPSC RING SINK</span><span>PURE MOONBIT</span><span>4 TARGETS</span>
+    </div>
+    <div class="daw-status daw-only">
+      <span class="lights"><i></i><i></i><i></i></span><b>moonaudio</b>
+      <span class="chip">API REFERENCE</span><span class="chip">48 kHz · 16-bit PCM</span><span class="chip live">● 4 TARGETS READY</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="38" height="38">MOON<em>AUDIO</em></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" data-zh="主页">Home</a>
+        <a href="guide.html" data-zh="指南">Guide</a>
+        <a href="api.html" aria-current="page" data-zh="API 参考">API</a>
+        <a href="demo.html" data-zh="工作台">Demo</a>
+      </nav>
+      <div class="tools">
+        <button class="tool-btn" id="langBtn" type="button">中文</button>
+        <details class="menu" id="themeMenu">
+          <summary class="tool-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.2 3.2l1.4 1.4M11.4 11.4l1.4 1.4M12.8 3.2l-1.4 1.4M4.6 11.4l-1.4 1.4"/></svg><span data-zh="主题">Theme</span></summary>
+          <div class="menu-pop">
+            <div class="menu-title" data-zh="主题模式">Theme mode</div>
+            <button class="opt" type="button" data-mode="system">System <small data-zh="跟随系统">Follow OS</small></button>
+            <button class="opt" type="button" data-mode="light">Light <small data-zh="浅色">Light</small></button>
+            <button class="opt" type="button" data-mode="dark">Dark <small data-zh="深色">Dark</small></button>
+            <button class="opt" type="button" data-mode="scheduled">Scheduled <small>07:00–19:00</small></button>
+            <label class="tz"><span data-zh="时区 (IANA)">Timezone (IANA)</span>
+              <input id="tzInput" type="text" list="tzList" spellcheck="false" autocomplete="off" aria-label="IANA timezone">
+            </label>
+            <datalist id="tzList">
+              <option value="UTC"></option><option value="Asia/Shanghai"></option><option value="Asia/Tokyo"></option>
+              <option value="Europe/London"></option><option value="Europe/Berlin"></option><option value="America/New_York"></option>
+              <option value="America/Los_Angeles"></option><option value="Australia/Sydney"></option>
+            </datalist>
+            <p class="menu-note" data-zh="手动切换存于本次会话；刷新后回到跟随系统。">Manual choice stays for this session; a refresh returns to following the system.</p>
+          </div>
+        </details>
+        <a class="tool-btn" href="https://github.com/moonbitstack/moonaudio" target="_blank" rel="noopener" aria-label="GitHub repository">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg><span>GitHub</span>
+        </a>
+      </div>
+    </header>
+  </div>
+</div>
+
+<main id="main">
+  <div class="wrap">
+    <section class="page-hero api-hero">
+      <span class="eyebrow" data-zh="API 参考 · 由 mbti 与源码注释生成">API REFERENCE · GENERATED FROM MBTI AND SOURCE DOCS</span>
+      <h1 class="page-title">The <span>reference</span>.</h1>
+      <p class="page-lede" data-zh="六个包的全部公开类型、trait、函数、方法与常量。本页由 <code>scripts/gen_api.py</code> 从各包 <code>pkg.generated.mbti</code> 与源码 <code>///</code> 注释生成，共 27 个顶层条目。">Every public type, trait, function, method and constant across six packages. Generated by <code>scripts/gen_api.py</code> from each package's <code>pkg.generated.mbti</code> and the <code>///</code> comments in its sources — 27 top-level entries.</p>
+    </section>
+    <div class="api-layout">
+      <nav class="api-nav scroll" aria-label="API contents">
+<div class="group">
+<div class="pkg">@moonaudio</div>
+<a href="#fn-moonaudio">Functions</a>
+</div>
+<div class="group">
+<div class="pkg">@spec</div>
+<a href="#type-spec-AudioBuffer">AudioBuffer</a>
+<a href="#type-spec-AudioFormat">AudioFormat</a>
+<a href="#type-spec-ContainerKind">ContainerKind</a>
+<a href="#type-spec-AudioOutput">AudioOutput</a>
+<a href="#type-spec-EffectNode">EffectNode</a>
+</div>
+<div class="group">
+<div class="pkg">@codec</div>
+<a href="#fn-codec">Functions</a>
+</div>
+<div class="group">
+<div class="pkg">@spatial</div>
+<a href="#type-spatial-GainEffect">GainEffect</a>
+<a href="#type-spatial-LowpassEffect">LowpassEffect</a>
+<a href="#type-spatial-Mixer">Mixer</a>
+<a href="#fn-spatial">Functions</a>
+</div>
+<div class="group">
+<div class="pkg">@out</div>
+<a href="#type-out-BackendKind">BackendKind</a>
+<a href="#type-out-NullOutput">NullOutput</a>
+<a href="#type-out-RingBufferOutput">RingBufferOutput</a>
+<a href="#type-out-SpscAudioOutput">SpscAudioOutput</a>
+</div>
+<div class="group">
+<div class="pkg">@laws</div>
+<a href="#fn-laws">Functions</a>
+</div>
+</nav>
+      <div class="api-body">
+<section class="api-pkg" id="pkg-moonaudio">
+<header>
+<h2><span class="mono">@moonaudio</span> moonbitstack/moonaudio</h2>
+<div class="imp">import { "moonbitstack/moonaudio" }</div>
+<div class="pkg-blurb"><p>The root package: the common entry points — <code>encode_wav</code>, <code>decode_wav</code>, <code>sniff</code>, <code>spatialize</code>, <code>write_to_output</code> and <code>new_ring_output</code>.</p></div>
+</header>
+<div class="api-cat" id="fn-moonaudio"><h3>Functions</h3></div>
+<article class="api-item" id="fn-moonaudio-decode_wav">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">decode_wav</span>(BytesView) -&gt; Result[@spec.AudioBuffer, String]</div>
+<div class="doc"><p>Decode a 16-bit PCM RIFF/WAVE byte stream into normalised samples in <code>-1..1</code>.</p>
+<p>Chunks are walked in file order until the <code>fmt </code> and <code>data</code> chunks are found; returns an error string when the header is not RIFF/WAVE or not 16-bit PCM.</p></div>
+<div class="params"><span class="p"><b>data</b> <span class="pt">BytesView</span></span></div>
+</article>
+<article class="api-item" id="fn-moonaudio-encode_wav">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">encode_wav</span>(@spec.AudioBuffer) -&gt; Bytes</div>
+<div class="doc"><p>Encode a buffer as a 16-bit PCM RIFF/WAVE byte stream.</p>
+<p>Samples are rounded and clamped to the signed 16-bit range (<code>-32768..32767</code>) and written little-endian inside a canonical <code>fmt </code> + <code>data</code> chunk layout.</p></div>
+<div class="params"><span class="p"><b>buf</b> <span class="pt">@spec.AudioBuffer</span></span></div>
+</article>
+<article class="api-item" id="fn-moonaudio-new_ring_output">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">new_ring_output</span>(Int32) -&gt; @out.RingBufferOutput</div>
+<div class="doc"><p>Create a bounded <code>RingBufferOutput</code> that holds <code>capacity</code> samples.</p></div>
+<div class="params"><span class="p"><b>capacity</b> <span class="pt">Int32</span></span></div>
+</article>
+<article class="api-item" id="fn-moonaudio-sniff">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">sniff</span>(BytesView) -&gt; @spec.ContainerKind</div>
+<div class="doc"><p>Identify the container kind from the first bytes of a stream.</p>
+<p>Recognises RIFF/WAVE, Ogg (<code>OggS</code>), FLAC (<code>fLaC</code>), MP3 (<code>ID3</code> tag or an MPEG frame sync word), and falls back to <code>Unknown</code>.</p></div>
+<div class="params"><span class="p"><b>data</b> <span class="pt">BytesView</span></span></div>
+</article>
+<article class="api-item" id="fn-moonaudio-spatialize">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">spatialize</span>((Double, Double, Double), (Double, Double, Double), ref_dist? : Double, max_dist? : Double) -&gt; (Double, Double)</div>
+<div class="doc"><p>Compute equal-power stereo gains for a 3D source relative to a listener.</p>
+<p>Distance is clamped to <code>ref_dist..max_dist</code> and attenuated as <code>ref_dist / d</code>; the horizontal offset chooses the pan angle, so <code>(left, right)</code> satisfies an equal-power pan with the attenuation folded in.</p></div>
+<div class="params"><span class="p"><b>listener</b> <span class="pt">(Double, Double, Double)</span></span><span class="p"><b>source</b> <span class="pt">(Double, Double, Double)</span></span><span class="p"><b>ref_dist~</b> <span class="pt">Double</span> <span class="d">= …</span></span><span class="p"><b>max_dist~</b> <span class="pt">Double</span> <span class="d">= …</span></span></div>
+</article>
+<article class="api-item" id="fn-moonaudio-write_to_output">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">write_to_output</span>(&amp;@spec.AudioOutput, ArrayView[Double]) -&gt; Int32</div>
+<div class="doc"><p>Write frames into an <code>AudioOutput</code> sink.</p>
+<p>Returns the number of frames the sink accepted; a bounded sink such as <code>RingBufferOutput</code> accepts fewer than offered when it is full.</p></div>
+<div class="params"><span class="p"><b>sink</b> <span class="pt">&amp;@spec.AudioOutput</span></span><span class="p"><b>frames</b> <span class="pt">ArrayView[Double]</span></span></div>
+</article>
+</section>
+<section class="api-pkg" id="pkg-spec">
+<header>
+<h2><span class="mono">@spec</span> moonbitstack/moonaudio/spec</h2>
+<div class="imp">import { "moonbitstack/moonaudio/spec" }</div>
+<div class="pkg-blurb"><p>The shared contracts: <code>AudioFormat</code> and <code>AudioBuffer</code>, the <code>ContainerKind</code> enum, and the open <code>EffectNode</code> and <code>AudioOutput</code> traits implemented by every other package.</p></div>
+</header>
+<div class="api-cat"><h3>Types and traits</h3></div>
+<section class="api-type" id="type-spec-AudioBuffer">
+<div class="type-head"><h3>AudioBuffer</h3><span class="kind">struct</span></div>
+<div class="sig"><span class="kw">pub</span>(all) <span class="kw">struct</span> <span class="name">AudioBuffer</span></div>
+<div class="doc"><p>Decoded audio: its format and normalised samples (typically <code>-1..1</code>).</p></div>
+<ul class="members"><li><b>format</b> : <span class="pt">AudioFormat</span><span class="mdoc"><p>Sample rate and channel count.</p></span></li><li><b>samples</b> : <span class="pt">Array[Double]</span><span class="mdoc"><p>Normalised sample frames.</p></span></li></ul>
+</section>
+<section class="api-type" id="type-spec-AudioFormat">
+<div class="type-head"><h3>AudioFormat</h3><span class="kind">struct</span></div>
+<div class="sig"><span class="kw">pub</span>(all) <span class="kw">struct</span> <span class="name">AudioFormat</span></div>
+<div class="doc"><p>Sample layout of decoded audio.</p></div>
+<ul class="members"><li><b>sample_rate</b> : <span class="pt">Int32</span><span class="mdoc"><p>Sample frames per second.</p></span></li><li><b>channels</b> : <span class="pt">Int32</span><span class="mdoc"><p>Interleaved channel count.</p></span></li></ul>
+</section>
+<section class="api-type" id="type-spec-ContainerKind">
+<div class="type-head"><h3>ContainerKind</h3><span class="kind">enum</span></div>
+<div class="sig"><span class="kw">pub</span>(all) <span class="kw">enum</span> <span class="name">ContainerKind</span></div>
+<div class="doc"><p>Container families recognised from a stream's leading bytes.</p></div>
+<ul class="members"><li><b>Wav</b><span class="mdoc"><p>RIFF/WAVE PCM stream.</p></span></li><li><b>Ogg</b><span class="mdoc"><p>Ogg container (<code>OggS</code> capture pattern).</p></span></li><li><b>Mp3</b><span class="mdoc"><p>MPEG audio (<code>ID3</code> tag or frame sync word).</p></span></li><li><b>Flac</b><span class="mdoc"><p>Native FLAC stream (<code>fLaC</code> marker).</p></span></li><li><b>Unknown</b><span class="mdoc"><p>No known magic matched.</p></span></li></ul>
+</section>
+<section class="api-type" id="type-spec-AudioOutput">
+<div class="type-head"><h3>AudioOutput</h3><span class="kind">trait</span></div>
+<div class="sig"><span class="kw">pub</span>(open) <span class="kw">trait</span> <span class="name">AudioOutput</span></div>
+<div class="doc"><p>A destination that accepts audio frames.</p></div>
+<ul class="members"><li><span class="kw">fn</span> write_frames(Self, ArrayView[Double]) -&gt; Int32<span class="mdoc"><p>Accept up to <code>frames.length()</code> frames and return how many were written.</p></span></li></ul>
+</section>
+<section class="api-type" id="type-spec-EffectNode">
+<div class="type-head"><h3>EffectNode</h3><span class="kind">trait</span></div>
+<div class="sig"><span class="kw">pub</span>(open) <span class="kw">trait</span> <span class="name">EffectNode</span></div>
+<div class="doc"><p>A processing stage that transforms a sample buffer.</p></div>
+<ul class="members"><li><span class="kw">fn</span> process(Self, Array[Double]) -&gt; Array[Double]<span class="mdoc"><p>Return <code>input</code> transformed by this effect.</p></span></li></ul>
+</section>
+</section>
+<section class="api-pkg" id="pkg-codec">
+<header>
+<h2><span class="mono">@codec</span> moonbitstack/moonaudio/codec</h2>
+<div class="imp">import { "moonbitstack/moonaudio/codec" }</div>
+<div class="pkg-blurb"><p>PCM16 RIFF/WAVE encoding and decoding plus header-based container sniffing for WAV, Ogg, MP3 and FLAC.</p></div>
+</header>
+<div class="api-cat" id="fn-codec"><h3>Functions</h3></div>
+<article class="api-item" id="fn-codec-decode_wav_pcm16">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">decode_wav_pcm16</span>(BytesView) -&gt; Result[@spec.AudioBuffer, String]</div>
+<div class="doc"><p>Decode a 16-bit PCM RIFF/WAVE stream into an <code>AudioBuffer</code>.</p>
+<p>Returns <code>Err</code> when <code>data</code> is not RIFF/WAVE, is truncated, or uses a format other than 16-bit linear PCM.</p></div>
+<div class="params"><span class="p"><b>data</b> <span class="pt">BytesView</span></span></div>
+</article>
+<article class="api-item" id="fn-codec-encode_wav_pcm16">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">encode_wav_pcm16</span>(@spec.AudioBuffer) -&gt; Bytes</div>
+<div class="doc"><p>Encode <code>buf</code> as a 16-bit PCM RIFF/WAVE byte stream.</p></div>
+<div class="params"><span class="p"><b>buf</b> <span class="pt">@spec.AudioBuffer</span></span></div>
+</article>
+<article class="api-item" id="fn-codec-sniff_container">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">sniff_container</span>(BytesView) -&gt; @spec.ContainerKind</div>
+<div class="doc"><p>Identify the container kind from the first bytes of <code>data</code>.</p></div>
+<div class="params"><span class="p"><b>data</b> <span class="pt">BytesView</span></span></div>
+</article>
+</section>
+<section class="api-pkg" id="pkg-spatial">
+<header>
+<h2><span class="mono">@spatial</span> moonbitstack/moonaudio/spatial</h2>
+<div class="imp">import { "moonbitstack/moonaudio/spatial" }</div>
+<div class="pkg-blurb"><p>The mixing and spatial stage: <code>GainEffect</code>, the moondsp-backed <code>LowpassEffect</code>, the <code>Mixer</code> voice bus and <code>spatialize_3d</code> equal-power 3D panning.</p></div>
+</header>
+<div class="api-cat"><h3>Types and traits</h3></div>
+<section class="api-type" id="type-spatial-GainEffect">
+<div class="type-head"><h3>GainEffect</h3><span class="kind">struct</span></div>
+<div class="sig"><span class="kw">pub</span>(all) <span class="kw">struct</span> <span class="name">GainEffect</span></div>
+<div class="doc"><p>Multiplies each sample by a fixed linear gain.</p></div>
+<ul class="members"><li><b>gain</b> : <span class="pt">Double</span><span class="mdoc"><p>Linear amplitude multiplier.</p></span></li></ul>
+<div class="method-list"><div class="mlabel">Methods</div>
+<article class="api-item" id="m-spatial-GainEffect-new">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">GainEffect::new</span>(Double) -&gt; Self</div>
+<div class="doc"><p>Create a gain effect with the given linear multiplier.</p></div>
+<div class="params"><span class="p"><b>gain</b> <span class="pt">Double</span></span></div>
+</article>
+</div>
+<div class="mlabel" style="margin-top:10px">Implements</div>
+<ul class="impls">
+<li><span class="kw">impl</span> @spec.EffectNode for GainEffect</li>
+</ul>
+</section>
+<section class="api-type" id="type-spatial-LowpassEffect">
+<div class="type-head"><h3>LowpassEffect</h3><span class="kind">struct</span></div>
+<div class="sig"><span class="kw">pub</span>(all) <span class="kw">struct</span> <span class="name">LowpassEffect</span></div>
+<div class="doc"><p>A second-order biquad low-pass effect backed by <code>moondsp/filter</code>.</p></div>
+<ul class="members"><li><b>norm_cutoff</b> : <span class="pt">Double</span><span class="mdoc"><p>Normalised cutoff frequency (fraction of the sample rate).</p></span></li><li><b>q</b> : <span class="pt">Double</span><span class="mdoc"><p>Biquad quality factor.</p></span></li></ul>
+<div class="method-list"><div class="mlabel">Methods</div>
+<article class="api-item" id="m-spatial-LowpassEffect-new">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">LowpassEffect::new</span>(Double, q? : Double) -&gt; Self</div>
+<div class="doc"><p>Create a low-pass effect at <code>norm_cutoff</code> with quality factor <code>q</code>.</p></div>
+<div class="params"><span class="p"><b>norm_cutoff</b> <span class="pt">Double</span></span><span class="p"><b>q~</b> <span class="pt">Double</span> <span class="d">= …</span></span></div>
+</article>
+</div>
+<div class="mlabel" style="margin-top:10px">Implements</div>
+<ul class="impls">
+<li><span class="kw">impl</span> @spec.EffectNode for LowpassEffect</li>
+</ul>
+</section>
+<section class="api-type" id="type-spatial-Mixer">
+<div class="type-head"><h3>Mixer</h3><span class="kind">struct</span></div>
+<div class="sig"><span class="kw">pub</span>(all) <span class="kw">struct</span> <span class="name">Mixer</span></div>
+<div class="doc"><p>A voice bus: sums any number of voice buffers, then runs the effect chain.</p></div>
+<ul class="members"><li><b>effects</b> : <span class="pt">Array[&amp;@spec.EffectNode]</span><span class="mdoc"><p>Effects applied in insertion order after the voices are summed.</p></span></li></ul>
+<div class="method-list"><div class="mlabel">Methods</div>
+<article class="api-item" id="m-spatial-Mixer-new">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">Mixer::new</span>() -&gt; Self</div>
+<div class="doc"><p>Create an empty mixer with no effects.</p></div>
+
+</article>
+<article class="api-item" id="m-spatial-Mixer-add_effect">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">Mixer::add_effect</span>(Self, &amp;@spec.EffectNode) -&gt; Unit</div>
+<div class="doc"><p>Append an effect to the end of the chain.</p></div>
+<div class="params"><span class="p"><b>node</b> <span class="pt">&amp;@spec.EffectNode</span></span></div>
+</article>
+<article class="api-item" id="m-spatial-Mixer-mix">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">Mixer::mix</span>(Self, Array[Array[Double]]) -&gt; Array[Double]</div>
+<div class="doc"><p>Sum all voices up to the longest voice length, then process through each effect.</p></div>
+<div class="params"><span class="p"><b>voices</b> <span class="pt">Array[Array[Double]]</span></span></div>
+</article>
+</div>
+</section>
+<div class="api-cat" id="fn-spatial"><h3>Functions</h3></div>
+<article class="api-item" id="fn-spatial-spatialize_3d">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">spatialize_3d</span>((Double, Double, Double), (Double, Double, Double), ref_dist? : Double, max_dist? : Double) -&gt; (Double, Double)</div>
+<div class="doc"><p>3D inverse-distance attenuation + equal-power stereo pan (left_gain, right_gain).</p></div>
+<div class="params"><span class="p"><b>listener</b> <span class="pt">(Double, Double, Double)</span></span><span class="p"><b>source</b> <span class="pt">(Double, Double, Double)</span></span><span class="p"><b>ref_dist~</b> <span class="pt">Double</span> <span class="d">= …</span></span><span class="p"><b>max_dist~</b> <span class="pt">Double</span> <span class="d">= …</span></span></div>
+</article>
+</section>
+<section class="api-pkg" id="pkg-out">
+<header>
+<h2><span class="mono">@out</span> moonbitstack/moonaudio/out</h2>
+<div class="imp">import { "moonbitstack/moonaudio/out" }</div>
+<div class="pkg-blurb"><p>Output sinks implementing <code>AudioOutput</code>: the counting <code>NullOutput</code>, the bounded <code>RingBufferOutput</code>, and the wait-free <code>SpscAudioOutput</code> over <code>moonsync/chan::Spsc</code> that also implements <code>Closable</code>.</p></div>
+</header>
+<div class="api-cat"><h3>Types and traits</h3></div>
+<section class="api-type" id="type-out-BackendKind">
+<div class="type-head"><h3>BackendKind</h3><span class="kind">enum</span></div>
+<div class="sig"><span class="kw">pub</span>(all) <span class="kw">enum</span> <span class="name">BackendKind</span></div>
+<div class="doc"><p>Host audio backends an output sink stands in for.</p></div>
+<ul class="members"><li><b>WebAudio</b><span class="mdoc"><p>Browser Web Audio output.</p></span></li><li><b>Wasapi</b><span class="mdoc"><p>Windows WASAPI output.</p></span></li><li><b>CoreAudio</b><span class="mdoc"><p>macOS Core Audio output.</p></span></li><li><b>Alsa</b><span class="mdoc"><p>Linux ALSA output.</p></span></li><li><b>Null</b><span class="mdoc"><p>No sound card: count frames only.</p></span></li></ul>
+</section>
+<section class="api-type" id="type-out-NullOutput">
+<div class="type-head"><h3>NullOutput</h3><span class="kind">struct</span></div>
+<div class="sig"><span class="kw">pub</span>(all) <span class="kw">struct</span> <span class="name">NullOutput</span></div>
+<div class="doc"><p>A sink that counts every frame offered and discards the samples.</p></div>
+<ul class="members"><li><b>backend</b> : <span class="pt">BackendKind</span><span class="mdoc"><p>Nominal backend kind.</p></span></li><li><b>mut frames_written</b> : <span class="pt">Int32</span><span class="mdoc"><p>Total frames accepted so far.</p></span></li></ul>
+<div class="method-list"><div class="mlabel">Methods</div>
+<article class="api-item" id="m-out-NullOutput-new">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">NullOutput::new</span>(backend? : BackendKind) -&gt; Self</div>
+<div class="doc"><p>Create a null sink, optionally labelled with a backend kind.</p></div>
+<div class="params"><span class="p"><b>backend~</b> <span class="pt">BackendKind</span> <span class="d">= …</span></span></div>
+</article>
+</div>
+<div class="mlabel" style="margin-top:10px">Implements</div>
+<ul class="impls">
+<li><span class="kw">impl</span> @spec.AudioOutput for NullOutput</li>
+</ul>
+</section>
+<section class="api-type" id="type-out-RingBufferOutput">
+<div class="type-head"><h3>RingBufferOutput</h3><span class="kind">struct</span></div>
+<div class="sig"><span class="kw">pub</span>(all) <span class="kw">struct</span> <span class="name">RingBufferOutput</span></div>
+<div class="doc"><p>A fixed-capacity FIFO sink that applies back-pressure once full.</p></div>
+<ul class="members"><li><b>capacity</b> : <span class="pt">Int32</span><span class="mdoc"><p>Maximum number of frames held.</p></span></li><li><b>buffer</b> : <span class="pt">Array[Double]</span><span class="mdoc"><p>Frames currently buffered.</p></span></li></ul>
+<div class="method-list"><div class="mlabel">Methods</div>
+<article class="api-item" id="m-out-RingBufferOutput-new">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">RingBufferOutput::new</span>(Int32) -&gt; Self</div>
+<div class="doc"><p>Create a ring-buffer sink with <code>capacity</code> sample slots.</p></div>
+<div class="params"><span class="p"><b>capacity</b> <span class="pt">Int32</span></span></div>
+</article>
+</div>
+<div class="mlabel" style="margin-top:10px">Implements</div>
+<ul class="impls">
+<li><span class="kw">impl</span> @spec.AudioOutput for RingBufferOutput</li>
+</ul>
+</section>
+<section class="api-type" id="type-out-SpscAudioOutput">
+<div class="type-head"><h3>SpscAudioOutput</h3><span class="kind">struct</span></div>
+<div class="sig"><span class="kw">pub</span> <span class="kw">struct</span> <span class="name">SpscAudioOutput</span></div>
+<div class="doc"><p>Wait-free single-producer/single-consumer audio ring buffer backed by <code>moonsync/chan::Spsc</code>.</p></div>
+<div class="method-list"><div class="mlabel">Methods</div>
+<article class="api-item" id="m-out-SpscAudioOutput-new">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">SpscAudioOutput::new</span>(capacity? : Int32) -&gt; Self</div>
+<div class="doc"><p>Create a <code>SpscAudioOutput</code> with <code>capacity</code> samples.</p></div>
+<div class="params"><span class="p"><b>capacity~</b> <span class="pt">Int32</span> <span class="d">= …</span></span></div>
+</article>
+<article class="api-item" id="m-out-SpscAudioOutput-as_source">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">SpscAudioOutput::as_source</span>(Self) -&gt; @moonsync.Source[Double]</div>
+<div class="doc"><p>Expose the consumer side as a <code>moonsync.Source[Double]</code>.</p></div>
+
+</article>
+<article class="api-item" id="m-out-SpscAudioOutput-buffered">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">SpscAudioOutput::buffered</span>(Self) -&gt; Int32</div>
+<div class="doc"><p>Number of samples currently buffered.</p></div>
+
+</article>
+<article class="api-item" id="m-out-SpscAudioOutput-capacity">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">SpscAudioOutput::capacity</span>(Self) -&gt; Int32</div>
+<div class="doc"><p>Ring buffer capacity in samples.</p></div>
+
+</article>
+<article class="api-item" id="m-out-SpscAudioOutput-read_frames">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">SpscAudioOutput::read_frames</span>(Self, Int32) -&gt; Array[Double]</div>
+<div class="doc"><p>Read up to <code>max</code> buffered samples in FIFO order.</p></div>
+<div class="params"><span class="p"><b>max</b> <span class="pt">Int32</span></span></div>
+</article>
+</div>
+<div class="mlabel" style="margin-top:10px">Implements</div>
+<ul class="impls">
+<li><span class="kw">impl</span> @spec.AudioOutput for SpscAudioOutput</li>
+<li><span class="kw">impl</span> @moonsync.Closable for SpscAudioOutput</li>
+</ul>
+</section>
+</section>
+<section class="api-pkg" id="pkg-laws">
+<header>
+<h2><span class="mono">@laws</span> moonbitstack/moonaudio/laws</h2>
+<div class="imp">import { "moonbitstack/moonaudio/laws" }</div>
+<div class="pkg-blurb"><p>Formal invariants over the library's bounds, checked with <code>moon prove src/laws</code>.</p></div>
+</header>
+<div class="api-cat" id="fn-laws"><h3>Functions</h3></div>
+<article class="api-item" id="fn-laws-law_channels_valid">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">law_channels_valid</span>(Int32) -&gt; Bool</div>
+<div class="doc"><p>A channel count in <code>1..8</code> is valid for the mixer and output sinks.</p></div>
+<div class="params"><span class="p"><b>ch</b> <span class="pt">Int32</span></span></div>
+</article>
+<article class="api-item" id="fn-laws-law_pcm16_clamped">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">law_pcm16_clamped</span>(Int32) -&gt; Bool</div>
+<div class="doc"><p>A clamped PCM16 sample lies inside the signed 16-bit range <code>-32768..32767</code>.</p></div>
+<div class="params"><span class="p"><b>s</b> <span class="pt">Int32</span></span></div>
+</article>
+<article class="api-item" id="fn-laws-law_ring_capacity_bound">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">law_ring_capacity_bound</span>(Int32, Int32) -&gt; Bool</div>
+<div class="doc"><p>A ring buffer whose occupancy is within <code>0..capacity</code> never exceeds capacity.</p></div>
+<div class="params"><span class="p"><b>used</b> <span class="pt">Int32</span></span><span class="p"><b>cap</b> <span class="pt">Int32</span></span></div>
+</article>
+<article class="api-item" id="fn-laws-law_sample_rate_positive">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">law_sample_rate_positive</span>(Int32) -&gt; Bool</div>
+<div class="doc"><p>A sample rate in the supported 8 kHz..192 kHz range is positive.</p></div>
+<div class="params"><span class="p"><b>sr</b> <span class="pt">Int32</span></span></div>
+</article>
+<article class="api-item" id="fn-laws-law_wav_header_offset">
+<div class="sig"><span class="kw">pub</span> <span class="kw">fn</span> <span class="name">law_wav_header_offset</span>(Int32) -&gt; Bool</div>
+<div class="doc"><p>A WAV data offset is never smaller than the canonical 44-byte header.</p></div>
+<div class="params"><span class="p"><b>data_offset</b> <span class="pt">Int32</span></span></div>
+</article>
+</section>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="30">MOON<em>AUDIO</em></a>
+        <p class="tagline" data-zh="纯 MoonBit 音频编解码、效果链混音、3D 空间化与输出接收端。Apache-2.0。">Pure MoonBit audio codecs, effect-chain mixing, 3D spatialisation and output sinks. Apache-2.0.</p>
+      </div>
+      <div class="links">
+        <a href="https://github.com/moonbitstack/moonaudio" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonaudio" target="_blank" rel="noopener">mooncakes</a>
+        <a href="index.html">Home</a>
+        <a href="guide.html">Guide</a>
+        <a href="api.html">API</a>
+        <a href="demo.html">Demo</a>
+      </div>
+    </div>
+    <div class="legal"><span>Apache-2.0</span><span>Built with MoonBit</span></div>
+  </div>
+</footer>
+</body>
+</html>

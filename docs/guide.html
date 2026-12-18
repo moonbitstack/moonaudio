@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="heat" data-theme="dark" data-title-en="Guide — moonaudio" data-title-zh="指南 — moonaudio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide — moonaudio</title>
+<meta name="description" content="A progressive guide to moonaudio: PCM16 WAV round-trips, container sniffing, EffectNode chains, 3D equal-power spatialisation and output sinks.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060c'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23ff2fa0' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%232ef2ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="chrome">
+  <div class="topstrip" aria-hidden="true">
+    <div class="tick heat-only">
+      <span>WAV <b>PCM16</b></span><span>OGG · MP3 · FLAC SNIFF</span><span>EFFECTNODE CHAIN</span><span>EQUAL-POWER 3D PAN</span><span>SPSC RING SINK</span><span>PURE MOONBIT</span><span>4 TARGETS</span>
+      <span>WAV <b>PCM16</b></span><span>OGG · MP3 · FLAC SNIFF</span><span>EFFECTNODE CHAIN</span><span>EQUAL-POWER 3D PAN</span><span>SPSC RING SINK</span><span>PURE MOONBIT</span><span>4 TARGETS</span>
+    </div>
+    <div class="daw-status daw-only">
+      <span class="lights"><i></i><i></i><i></i></span><b>moonaudio</b>
+      <span class="chip">GUIDE · 08 STEPS</span><span class="chip">48 kHz · 16-bit PCM</span><span class="chip live">● 4 TARGETS READY</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="38" height="38">MOON<em>AUDIO</em></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" data-zh="主页">Home</a>
+        <a href="guide.html" aria-current="page" data-zh="指南">Guide</a>
+        <a href="api.html" data-zh="API 参考">API</a>
+        <a href="demo.html" data-zh="工作台">Demo</a>
+      </nav>
+      <div class="tools">
+        <button class="tool-btn" id="langBtn" type="button">中文</button>
+        <details class="menu" id="themeMenu">
+          <summary class="tool-btn">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.2 3.2l1.4 1.4M11.4 11.4l1.4 1.4M12.8 3.2l-1.4 1.4M4.6 11.4l-1.4 1.4"/></svg>
+            <span data-zh="主题">Theme</span>
+          </summary>
+          <div class="menu-pop">
+            <div class="menu-title" data-zh="主题模式">Theme mode</div>
+            <button class="opt" type="button" data-mode="system">System <small data-zh="跟随系统">Follow OS</small></button>
+            <button class="opt" type="button" data-mode="light">Light <small data-zh="浅色">Light</small></button>
+            <button class="opt" type="button" data-mode="dark">Dark <small data-zh="深色">Dark</small></button>
+            <button class="opt" type="button" data-mode="scheduled">Scheduled <small>07:00–19:00</small></button>
+            <label class="tz"><span data-zh="时区 (IANA)">Timezone (IANA)</span>
+              <input id="tzInput" type="text" list="tzList" spellcheck="false" autocomplete="off" aria-label="IANA timezone">
+            </label>
+            <datalist id="tzList">
+              <option value="UTC"></option><option value="Asia/Shanghai"></option><option value="Asia/Tokyo"></option>
+              <option value="Europe/London"></option><option value="Europe/Berlin"></option><option value="America/New_York"></option>
+              <option value="America/Los_Angeles"></option><option value="Australia/Sydney"></option>
+            </datalist>
+            <p class="menu-note" data-zh="手动切换存于本次会话；刷新后回到跟随系统。">Manual choice stays for this session; a refresh returns to following the system.</p>
+          </div>
+        </details>
+        <a class="tool-btn" href="https://github.com/moonbitstack/moonaudio" target="_blank" rel="noopener" aria-label="GitHub repository">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+  </div>
+</div>
+
+<main id="main">
+  <div class="wrap">
+    <section class="page-hero">
+      <span class="eyebrow" data-zh="指南 · 八步从字节到 3D 声场">GUIDE · EIGHT STEPS FROM BYTES TO 3D SOUND</span>
+      <h1 class="page-title">From bytes to <span>3D sound</span></h1>
+      <p class="page-lede" data-zh="一份递进式指南：先把样本编成 PCM16 WAV 再解回来，识别容器，穿效果链混音，算出 3D 等功率增益，最后交给输出接收端。每一段代码都可编译，输出是实际运行结果。">A progressive guide: encode samples to PCM16 WAV and decode them back, sniff container headers, shape voices through an effect chain, compute 3D equal-power gains, and hand frames to output sinks. Every block compiles and the outputs are real.</p>
+    </section>
+
+    <pre data-lang="moon.pkg">import {
+  "moonbitstack/moonaudio",
+  "moonbitstack/moonaudio/out",
+  "moonbitstack/moonaudio/spatial",
+  "moonbitstack/moonaudio/spec",
+  "moonbitstack/moonsync",
+}</pre>
+
+    <div class="guide-layout">
+      <div class="guide-main">
+
+        <section class="step" id="step-1">
+          <div class="step-head"><span class="step-no">01</span><h2 data-zh="安装并往返一段 WAV">Install and round-trip a WAV</h2></div>
+          <div class="prose">
+            <p data-zh="在 <code>moon.mod</code> 里加上依赖（或 <code>moon add moonbitstack/moonaudio</code>），然后从根包开始。下面的代码创建 48 kHz 单声道缓冲区，编成 16 位 PCM RIFF/WAVE，嗅探结果并解回样本。">Add the dependency to <code>moon.mod</code> (or <code>moon add moonbitstack/moonaudio</code>) and start from the root package. This block builds a 48 kHz mono buffer, encodes it as 16-bit PCM RIFF/WAVE, sniffs the result and decodes the samples back.</p>
+          </div>
+          <pre data-lang="sh">moon add moonbitstack/moonaudio</pre>
+          <div class="code">
+            <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>roundtrip.mbt</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre data-lang="mbt"><code><span class="k">let</span> buf : @spec.AudioBuffer = {
+  format: { sample_rate: <span class="s">48000</span>, channels: <span class="s">1</span> },
+  samples: [<span class="s">0.0</span>, <span class="s">0.5</span>, <span class="s">-0.5</span>],
+}
+<span class="k">let</span> raw = @moonaudio.encode_wav(buf)
+<span class="k">let</span> label = match @moonaudio.sniff(raw) {
+  @spec.ContainerKind::Wav => <span class="s">"Wav"</span>
+  _ => <span class="s">"other"</span>
+}
+println(<span class="s">"bytes="</span> + raw.length().to_string() + <span class="s">" kind="</span> + label)
+match @moonaudio.decode_wav(raw) {
+  Ok(dec) =>
+    println(
+      <span class="s">"rate="</span> +
+      dec.format.sample_rate.to_string() +
+      <span class="s">" channels="</span> +
+      dec.format.channels.to_string() +
+      <span class="s">" samples="</span> +
+      dec.samples.length().to_string() +
+      <span class="s">" s1="</span> +
+      dec.samples[<span class="s">1</span>].to_string(),
+    )
+  Err(e) => println(<span class="s">"error: "</span> + e)
+}</code></pre>
+          </div>
+          <div class="out"><span class="out-label">Output</span><pre data-lang="text">bytes=50 kind=Wav
+rate=48000 channels=1 samples=3 s1=0.5</pre></div>
+          <div class="note" data-zh="<b>尺寸从哪来：</b>规范文件头固定 44 字节，再加 3 个样本 × 2 字节 = 50 字节。编码时每个样本先乘 32767 再四舍五入并钳制到 16 位有符号范围。"><b>Where 50 comes from:</b> the canonical header is 44 bytes plus 3 samples × 2 bytes = 50 bytes. Encoding multiplies by 32767, rounds and clamps to the signed 16-bit range.</div>
+        </section>
+
+        <section class="step" id="step-2">
+          <div class="step-head"><span class="step-no">02</span><h2 data-zh="识别容器格式">Recognise containers</h2></div>
+          <div class="prose">
+            <p data-zh="<code>sniff</code> 只看开头的魔术字节：<code>OggS</code>、<code>fLaC</code>、<code>ID3</code> 或 MPEG 帧同步字，以及第 0 字节为 <code>RIFF</code> 且第 8 字节为 <code>WAVE</code> 的 WAV。认不出时返回 <code>Unknown</code>，不抛错。"><code>sniff</code> reads only the leading magic bytes: <code>OggS</code>, <code>fLaC</code>, <code>ID3</code> or an MPEG frame sync word, and WAV when bytes 0..3 are <code>RIFF</code> with <code>WAVE</code> at 8..11. When nothing matches it returns <code>Unknown</code> rather than failing.</p>
+          </div>
+          <div class="code">
+            <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>sniff.mbt</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre data-lang="mbt"><code><span class="k">fn</span> kind_name(k : @spec.ContainerKind) -> String {
+  match k {
+    @spec.ContainerKind::Wav => <span class="s">"Wav"</span>
+    @spec.ContainerKind::Ogg => <span class="s">"Ogg"</span>
+    @spec.ContainerKind::Mp3 => <span class="s">"Mp3"</span>
+    @spec.ContainerKind::Flac => <span class="s">"Flac"</span>
+    @spec.ContainerKind::Unknown => <span class="s">"Unknown"</span>
+  }
+}
+
+<span class="k">fn</span> r4d(x : Double) -> String {
+  ((x * <span class="s">10000.0</span>).round() / <span class="s">10000.0</span>).to_string()
+}</code></pre>
+            <pre data-lang="mbt"><code>println(<span class="s">"ogg="</span> + kind_name(@moonaudio.sniff(b<span class="s">"OggS"</span>)))
+println(<span class="s">"flac="</span> + kind_name(@moonaudio.sniff(b<span class="s">"fLaC"</span>)))
+println(<span class="s">"mp3="</span> + kind_name(@moonaudio.sniff(b<span class="s">"ID3"</span>)))
+println(<span class="s">"unknown="</span> + kind_name(@moonaudio.sniff(b<span class="s">"????"</span>)))</code></pre>
+          </div>
+          <div class="out"><span class="out-label">Output</span><pre data-lang="text">ogg=Ogg
+flac=Flac
+mp3=Mp3
+unknown=Unknown</pre></div>
+        </section>
+
+        <section class="step" id="step-3">
+          <div class="step-head"><span class="step-no">03</span><h2 data-zh="搭一条效果链">Build an effect chain</h2></div>
+          <div class="prose">
+            <p data-zh="每个效果实现 <code>EffectNode::process</code>。<code>GainEffect</code> 做线性缩放，<code>LowpassEffect</code> 调 <code>moondsp/filter</code> 的 <code>biquad_lowpass</code> 与 <code>sosfilt</code>。把它们加进 <code>Mixer</code>，<code>mix</code> 先按最长声部求和，再按添加顺序逐个处理。">Each effect implements <code>EffectNode::process</code>. <code>GainEffect</code> scales linearly; <code>LowpassEffect</code> calls <code>biquad_lowpass</code> and <code>sosfilt</code> from <code>moondsp/filter</code>. Add them to a <code>Mixer</code>: <code>mix</code> sums voices up to the longest length, then walks the chain in insertion order.</p>
+          </div>
+          <div class="code">
+            <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>chain.mbt</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre data-lang="mbt"><code><span class="k">let</span> mixer = @spatial.Mixer::new()
+mixer.add_effect(@spatial.GainEffect::new(<span class="s">0.5</span>))
+mixer.add_effect(@spatial.LowpassEffect::new(<span class="s">0.25</span>))
+<span class="k">let</span> mixed = mixer.mix([
+  [<span class="s">1.0</span>, <span class="s">1.0</span>, <span class="s">1.0</span>, <span class="s">1.0</span>],
+  [<span class="s">1.0</span>, <span class="s">-1.0</span>, <span class="s">1.0</span>, <span class="s">-1.0</span>],
+])
+println(<span class="s">"mixed.length="</span> + mixed.length().to_string())
+println(
+  <span class="s">"mixed="</span> +
+  r4d(mixed[<span class="s">0</span>]) +
+  <span class="s">","</span> +
+  r4d(mixed[<span class="s">1</span>]) +
+  <span class="s">","</span> +
+  r4d(mixed[<span class="s">2</span>]) +
+  <span class="s">","</span> +
+  r4d(mixed[<span class="s">3</span>]),
+)</code></pre>
+          </div>
+          <div class="out"><span class="out-label">Output</span><pre data-lang="text">mixed.length=4
+mixed=0.0976,0.2873,0.4336,0.5083</pre></div>
+          <div class="note" data-zh="两个互补的方波声部相加后只剩 2 倍直流；经过 0.5 增益与截止 0.25 的 biquad 低通，输出被滤波整形。"><b>What happened:</b> the two opposite square-ish voices cancel to a 2× DC term; after a 0.5 gain and a biquad low-pass at cutoff 0.25 the result is shaped by the filter.</div>
+        </section>
+
+        <section class="step" id="step-4">
+          <div class="step-head"><span class="step-no">04</span><h2 data-zh="等功率 3D 声像">Equal-power 3D panning</h2></div>
+          <div class="prose">
+            <p data-zh="<code>spatialize</code> 接收听者与声源两组三维坐标。距离按 <code>ref_dist..max_dist</code> 钳制后衰减为 <code>ref_dist / d</code>；水平偏移除以距离得到 <code>-1..1</code> 的声像，再映射到 <code>(pan+1)·π/4</code> 的角度，因此左右增益的平方和等于衰减平方。"><code>spatialize</code> takes a listener point and a source point. Distance is clamped to <code>ref_dist..max_dist</code> and attenuated as <code>ref_dist / d</code>; horizontal offset over distance gives a <code>-1..1</code> pan, mapped to angle <code>(pan+1)·π/4</code>, so the squared gains sum to the squared attenuation.</p>
+          </div>
+          <div class="code">
+            <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>spatial.mbt</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre data-lang="mbt"><code><span class="k">let</span> (lg, rg) = @moonaudio.spatialize((<span class="s">0.0</span>, <span class="s">0.0</span>, <span class="s">0.0</span>), (<span class="s">2.0</span>, <span class="s">0.0</span>, <span class="s">0.0</span>))
+println(<span class="s">"right: L="</span> + r4d(lg) + <span class="s">" R="</span> + r4d(rg))
+<span class="k">let</span> (clg, crg) = @moonaudio.spatialize((<span class="s">0.0</span>, <span class="s">0.0</span>, <span class="s">0.0</span>), (<span class="s">0.0</span>, <span class="s">0.0</span>, <span class="s">2.0</span>))
+println(<span class="s">"centre: L="</span> + r4d(clg) + <span class="s">" R="</span> + r4d(crg))
+<span class="k">let</span> (flg, frg) = @moonaudio.spatialize((<span class="s">0.0</span>, <span class="s">0.0</span>, <span class="s">0.0</span>), (<span class="s">60.0</span>, <span class="s">0.0</span>, <span class="s">0.0</span>))
+println(<span class="s">"far right: L="</span> + r4d(flg) + <span class="s">" R="</span> + r4d(frg))</code></pre>
+          </div>
+          <div class="out"><span class="out-label">Output</span><pre data-lang="text">right: L=0 R=0.5
+centre: L=0.3536 R=0.3536
+far right: L=0 R=0.02</pre></div>
+          <div class="note" data-zh="声源在正右方 2 m：声像为 +1，衰减 1/2，所以 R = 0.5。正前方 2 m：声像居中，左右各得 0.5·cos(π/4) = 0.3536。60 m 被 <code>max_dist = 50</code> 钳制，衰减 1/50 = 0.02。"><b>Reading it:</b> source 2 m to the right puts pan at +1 with attenuation 1/2, so R = 0.5. Straight ahead 2 m centres the pan, giving 0.5·cos(π/4) = 0.3536 each side. At 60 m the <code>max_dist = 50</code> clamp leaves 1/50 = 0.02.</div>
+        </section>
+
+        <section class="step" id="step-5">
+          <div class="step-head"><span class="step-no">05</span><h2 data-zh="写入三种输出接收端">Write to the three sinks</h2></div>
+          <div class="prose">
+            <p data-zh="所有输出都实现 <code>AudioOutput::write_frames</code> 并返回实际接受的帧数。<code>RingBufferOutput</code> 满后停下；<code>NullOutput</code> 只累加 <code>frames_written</code>；<code>SpscAudioOutput</code> 包住 <code>moonsync/chan::Spsc</code>，可读出帧、查容量、拿到消费者 <code>Source</code>，并实现 <code>Closable</code>。">Every sink implements <code>AudioOutput::write_frames</code> and returns how many frames it accepted. <code>RingBufferOutput</code> stops when full; <code>NullOutput</code> just adds to <code>frames_written</code>; <code>SpscAudioOutput</code> wraps <code>moonsync/chan::Spsc</code>, can read frames back, report capacity, expose a consumer <code>Source</code>, and implements <code>Closable</code>.</p>
+          </div>
+          <div class="code">
+            <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>sinks.mbt</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre data-lang="mbt"><code><span class="k">let</span> ring = @moonaudio.new_ring_output(<span class="s">3</span>)
+<span class="k">let</span> written = @moonaudio.write_to_output(ring, [<span class="s">0.1</span>, <span class="s">0.2</span>, <span class="s">0.3</span>, <span class="s">0.4</span>])
+println(<span class="s">"ring written="</span> + written.to_string() + <span class="s">" buffered="</span> + ring.buffer.length().to_string())
+
+<span class="k">let</span> nullsink = @out.NullOutput::new()
+<span class="k">let</span> n = @moonaudio.write_to_output(nullsink, [<span class="s">0.1</span>, <span class="s">0.2</span>])
+println(<span class="s">"null written="</span> + n.to_string() + <span class="s">" frames_written="</span> + nullsink.frames_written.to_string())
+
+<span class="k">let</span> spsc = @out.SpscAudioOutput::new(capacity=<span class="s">4</span>)
+<span class="k">let</span> sw = @spec.AudioOutput::write_frames(spsc, [<span class="s">0.1</span>, <span class="s">0.2</span>, <span class="s">0.3</span>, <span class="s">0.4</span>, <span class="s">0.5</span>][:])
+println(<span class="s">"spsc written="</span> + sw.to_string() + <span class="s">" buffered="</span> + spsc.buffered().to_string() + <span class="s">" capacity="</span> + spsc.capacity().to_string())
+<span class="k">let</span> got = spsc.read_frames(<span class="s">2</span>)
+println(<span class="s">"spsc read="</span> + r4d(got[<span class="s">0</span>]) + <span class="s">","</span> + r4d(got[<span class="s">1</span>]) + <span class="s">" left="</span> + spsc.buffered().to_string())
+@moonsync.Closable::close_sync(spsc)
+<span class="k">let</span> after = @spec.AudioOutput::write_frames(spsc, [<span class="s">0.6</span>][:])
+println(<span class="s">"spsc after_close="</span> + after.to_string())</code></pre>
+          </div>
+          <div class="out"><span class="out-label">Output</span><pre data-lang="text">ring written=3 buffered=3
+null written=2 frames_written=2
+spsc written=4 buffered=4 capacity=4
+spsc read=0.1,0.2 left=2
+spsc after_close=0</pre></div>
+          <div class="note" data-zh="<code>RingBufferOutput(3)</code> 只收下前 3 帧；<code>SpscAudioOutput</code> 容量 4，写入 5 帧返回 4，读走 2 帧后剩 2 帧，关闭后再写返回 0。"><b>Back-pressure:</b> <code>RingBufferOutput(3)</code> keeps the first 3 frames; the SPSC ring of capacity 4 accepts 4 of 5, leaves 2 after reading 2, and accepts nothing once closed.</div>
+        </section>
+
+        <section class="step" id="step-6">
+          <div class="step-head"><span class="step-no">06</span><h2 data-zh="形式化不变量">Formal invariants</h2></div>
+          <div class="prose">
+            <p data-zh="<code>laws</code> 包把关键边界写成可证明的函数：PCM16 钳制区间、WAV 数据偏移至少 44 字节、采样率范围、声道数范围与环形容量上界。用 <code>moon prove src/laws</code> 逐一验证。">The <code>laws</code> package states the key bounds as provable functions: the PCM16 clamp range, the minimum 44-byte WAV data offset, the sample-rate range, the channel count range and the ring capacity bound. They are checked with <code>moon prove src/laws</code>.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Law</th><th>Precondition</th><th>Ensures</th></tr></thead>
+              <tbody>
+                <tr><td><code>law_pcm16_clamped</code></td><td><code>−32768 ≤ s ≤ 32767</code></td><td>sample fits the signed 16-bit range</td></tr>
+                <tr><td><code>law_wav_header_offset</code></td><td><code>data_offset ≥ 44</code></td><td>data starts after the canonical header</td></tr>
+                <tr><td><code>law_sample_rate_positive</code></td><td><code>8000 ≤ sr ≤ 192000</code></td><td><code>sr &gt; 0</code></td></tr>
+                <tr><td><code>law_channels_valid</code></td><td><code>1 ≤ ch ≤ 8</code></td><td>channel count is valid</td></tr>
+                <tr><td><code>law_ring_capacity_bound</code></td><td><code>used ≥ 0</code>, <code>cap &gt; 0</code>, <code>used ≤ cap</code></td><td><code>used ≤ cap</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre data-lang="sh">moon prove src/laws</pre>
+        </section>
+
+        <section class="step" id="step-7">
+          <div class="step-head"><span class="step-no">07</span><h2 data-zh="四个编译目标与示例">Four targets and examples</h2></div>
+          <div class="prose">
+            <p data-zh="库没有目标限制，所有包在 <code>wasm</code>、<code>wasm-gc</code>、<code>js</code> 与 <code>native</code> 上都可检查、构建、测试。下面的命令把四个目标一次跑完；示例包用 native 运行。">Nothing limits the targets: every package checks, builds and tests on <code>wasm</code>, <code>wasm-gc</code>, <code>js</code> and <code>native</code>. These commands cover all four at once; the example runs on native.</p>
+          </div>
+          <pre data-lang="sh">moon check --target all --deny-warn
+moon build --target all
+moon test --target all
+moon run src/examples/01-wav-spatial-mix --target native</pre>
+          <div class="out"><span class="out-label">Output of the example</span><pre data-lang="text">wav_bytes=52 spatial=(3.061616997868383e-17,0.5) mixed0=0.04881538042016456</pre></div>
+          <div class="note" data-zh="<code>src/examples/browser</code> 是一个只编 <code>js</code> 目标的示例，把库导出成 ESM 函数，用于首页与工作台的实时演示。"><b>Browser example:</b> <code>src/examples/browser</code> builds for <code>js</code> only and exports the library as ESM functions for the live demo on the home page and workbench.</div>
+        </section>
+
+        <section class="step" id="step-8">
+          <div class="step-head"><span class="step-no">08</span><h2 data-zh="下一步">Where to go next</h2></div>
+          <div class="prose">
+            <p data-zh="接口形状与每个包的全部公开项见 <a href="api.html">API 参考</a>；想直接听结果、看实时波形与环形缓冲区，去 <a href="demo.html">工作台</a>。库附带的智能体技能在 <code>docs/skills/moonaudio/SKILL.md</code>。">The full list of public items per package lives in the <a href="api.html">API reference</a>; to hear the result and watch live waveforms and ring buffers, open the <a href="demo.html">workbench</a>. The bundled agent skill is at <code>docs/skills/moonaudio/SKILL.md</code>.</p>
+            <ul>
+              <li><code>moonaudio/spec</code> — contracts: <code>AudioBuffer</code>, <code>ContainerKind</code>, <code>EffectNode</code>, <code>AudioOutput</code>.</li>
+              <li><code>moonaudio/codec</code> — PCM16 WAV and container sniffing.</li>
+              <li><code>moonaudio/spatial</code> — <code>GainEffect</code>, <code>LowpassEffect</code>, <code>Mixer</code>, <code>spatialize_3d</code>.</li>
+              <li><code>moonaudio/out</code> — <code>NullOutput</code>, <code>RingBufferOutput</code>, <code>SpscAudioOutput</code>.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <aside class="toc scroll" aria-label="Guide steps">
+        <h2 data-zh="本页步骤">On this page</h2>
+        <a href="#step-1">01 · WAV round-trip</a>
+        <a href="#step-2">02 · Container sniffing</a>
+        <a href="#step-3">03 · Effect chain</a>
+        <a href="#step-4">04 · 3D panning</a>
+        <a href="#step-5">05 · Output sinks</a>
+        <a href="#step-6">06 · Formal invariants</a>
+        <a href="#step-7">07 · Targets &amp; examples</a>
+        <a href="#step-8">08 · Next steps</a>
+      </aside>
+    </div>
+
+    <section class="callout">
+      <h2>Try it live in the <span>workbench</span>.</h2>
+      <a href="demo.html" data-zh="打开工作台 ↗">Open the workbench ↗</a>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="30">MOON<em>AUDIO</em></a>
+        <p class="tagline" data-zh="纯 MoonBit 音频编解码、效果链混音、3D 空间化与输出接收端。Apache-2.0。">Pure MoonBit audio codecs, effect-chain mixing, 3D spatialisation and output sinks. Apache-2.0.</p>
+      </div>
+      <div class="links">
+        <a href="https://github.com/moonbitstack/moonaudio" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonaudio" target="_blank" rel="noopener">mooncakes</a>
+        <a href="index.html">Home</a>
+        <a href="guide.html">Guide</a>
+        <a href="api.html">API</a>
+        <a href="demo.html">Demo</a>
+      </div>
+    </div>
+    <div class="legal"><span>Apache-2.0</span><span>Built with MoonBit</span></div>
+  </div>
+</footer>
+</body>
+</html>
