@@ -235,6 +235,7 @@ html[data-skin="daw"] .lede b{color:var(--hot)}
 .deck{position:relative;border:2px solid var(--ink);border-radius:20px;padding:16px;background:var(--deck-bg);box-shadow:0 0 0 2px var(--hard), 8px 8px 0 var(--violet), 0 24px 60px var(--shadow);backdrop-filter:blur(8px);min-width:0}
 html[data-theme="light"] .deck{box-shadow:8px 8px 0 var(--violet), 0 20px 44px var(--shadow)}
 html[data-skin="heat"] .deck{padding-bottom:22px}
+html[data-skin="heat"] .deck-head{padding-right:84px}
 html[data-skin="daw"] .deck{border:1px solid var(--line-hi);border-radius:10px;box-shadow:0 20px 50px var(--shadow), 0 2px 0 color-mix(in srgb,var(--ink) 8%,transparent) inset;padding:14px}
 .deck-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;font:700 10px/1 var(--mono);letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
 .deck-head .live{color:var(--acid)}
@@ -273,7 +274,7 @@ html[data-skin="daw"] .padbox{border-radius:6px;background:linear-gradient(180de
 html[data-skin="daw"] .pad{border-radius:3px}
 
 .sticker{position:absolute;font:800 10px/1.1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border:2px solid #000;border-radius:4px;box-shadow:2px 2px 0 #000;z-index:4}
-.sticker.s1{background:var(--sun);color:#000;right:-8px;top:-14px;transform:rotate(9deg)}
+.sticker.s1{background:var(--sun);color:#000;right:-10px;top:-19px;transform:rotate(8deg)}
 .sticker.s2{background:var(--hot);color:#fff;left:-10px;bottom:-12px;transform:rotate(-7deg)}
 html[data-skin="daw"] .sticker{display:none}
 html[data-skin="heat"][data-theme="light"] .sticker.s1{background:#ffe14d;color:#180c28}

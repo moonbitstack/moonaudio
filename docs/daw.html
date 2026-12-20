@@ -22,11 +22,12 @@
       <span class="dw-chip live">● 4 TARGETS READY</span>
       <span class="spacer"></span>
       <span class="dw-seg" role="group" aria-label="Theme">
-        <button type="button" data-mode="system">Auto</button>
-        <button type="button" data-mode="light">Day</button>
-        <button type="button" data-mode="dark">Night</button>
+        <button type="button" data-mode="system" data-zh="自动">Auto</button>
+        <button type="button" data-mode="light" data-zh="日间">Day</button>
+        <button type="button" data-mode="dark" data-zh="夜间">Night</button>
       </span>
-      <button class="dw-exit" id="dwExit" type="button">Main site ↗</button>
+      <button class="dw-lang" id="langBtn" type="button" aria-label="Switch language">中文</button>
+      <button class="dw-exit" id="dwExit" type="button" data-zh="主站 ↗">Main site ↗</button>
       <a class="dw-gh" href="https://github.com/moonbitstack/moonaudio" target="_blank" rel="noopener" aria-label="GitHub repository">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
         GitHub
@@ -35,10 +36,11 @@
 
     <div class="transbar">
       <div class="transport" role="group" aria-label="Transport">
-        <button class="tbtn" id="dwHome" type="button" aria-label="Return to start"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v12H3zM13 2v12L6 8z"/></svg></button>
-        <button class="tbtn" id="dwStop" type="button" aria-label="Stop"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1"/></svg></button>
-        <button class="tbtn play on" id="dwPlay" type="button" aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button>
-        <button class="tbtn rec" id="dwRec" type="button" aria-label="Arm record"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5"/></svg></button>
+        <button class="tbtn" id="dwHome" type="button" aria-label="Return to start" title="Return to start"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v12H3zM13 2v12L6 8z"/></svg></button>
+        <button class="tbtn" id="dwStop" type="button" aria-label="Stop" title="Stop"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1"/></svg></button>
+        <button class="tbtn play on" id="dwPlay" type="button" aria-label="Pause" title="Play / Pause"><svg id="dwPlayIcon" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="0.8"/><rect x="9.5" y="2" width="3.5" height="12" rx="0.8"/></svg></button>
+        <button class="tbtn rec" id="dwRec" type="button" aria-label="Arm record" title="Arm record"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5"/></svg></button>
+        <button class="tbtn mon" id="dwMon" type="button" aria-label="Audio monitor" aria-pressed="false" title="Audition live WebAudio output">MON</button>
       </div>
 
       <div class="display" aria-label="Transport readout">
@@ -59,31 +61,31 @@
     <main id="dwMain">
       <div class="work">
         <aside class="side">
-          <div class="side-title">Track list · 4 stages</div>
-          <div class="track sel" data-track="0"><span class="stripe"></span><div><b>WAV Codec</b><small>codec · encode/decode</small></div><div class="ms"><i class="on">M</i><i>S</i></div></div>
-          <div class="track" data-track="1"><span class="stripe"></span><div><b>Gain Stage</b><small>spatial · GainEffect</small></div><div class="ms"><i>M</i><i>S</i></div></div>
-          <div class="track" data-track="2"><span class="stripe"></span><div><b>Lowpass Bus</b><small>spatial · LowpassEffect</small></div><div class="ms"><i>M</i><i>S</i></div></div>
-          <div class="track" data-track="3"><span class="stripe"></span><div><b>Spatial 3D</b><small>spatial · spatialize_3d</small></div><div class="ms"><i>M</i><i>S</i></div></div>
+          <div class="side-title" data-zh="轨道列表 · 4 阶段">Track list · 4 stages</div>
+          <div class="track sel" data-track="0"><span class="stripe"></span><div><b>WAV Codec</b><small>codec · encode/decode</small></div><div class="ms"><i data-ms="m" role="button" tabindex="0" aria-label="Mute WAV Codec">M</i><i data-ms="s" role="button" tabindex="0" aria-label="Solo WAV Codec">S</i></div></div>
+          <div class="track" data-track="1"><span class="stripe"></span><div><b>Gain Stage</b><small>spatial · GainEffect</small></div><div class="ms"><i data-ms="m" role="button" tabindex="0" aria-label="Mute Gain Stage">M</i><i data-ms="s" role="button" tabindex="0" aria-label="Solo Gain Stage">S</i></div></div>
+          <div class="track" data-track="2"><span class="stripe"></span><div><b>Lowpass Bus</b><small>spatial · LowpassEffect</small></div><div class="ms"><i data-ms="m" role="button" tabindex="0" aria-label="Mute Lowpass Bus">M</i><i data-ms="s" role="button" tabindex="0" aria-label="Solo Lowpass Bus">S</i></div></div>
+          <div class="track" data-track="3"><span class="stripe"></span><div><b>Spatial 3D</b><small>spatial · spatialize_3d</small></div><div class="ms"><i data-ms="m" role="button" tabindex="0" aria-label="Mute Spatial 3D">M</i><i data-ms="s" role="button" tabindex="0" aria-label="Solo Spatial 3D">S</i></div></div>
         </aside>
 
         <section class="timeline" aria-label="Arrangement">
-          <div class="tl-head"><span>Arrangement — encode_wav → EffectNode → Mixer → spatialize_3d</span><span>4 bars · loop</span></div>
-          <div class="ruler" id="dwRuler"></div>
-          <div class="lanes">
+          <div class="tl-head"><span data-zh="编排时间轴 — encode_wav → EffectNode → Mixer → spatialize_3d">Arrangement — encode_wav → EffectNode → Mixer → spatialize_3d</span><span data-zh="4 小节 · 循环">4 bars · loop</span></div>
+          <div class="ruler" id="dwRuler" title="Click or drag to scrub playhead"></div>
+          <div class="lanes" id="dwLanes">
             <div class="playhead" id="dwPh" style="left:0"></div>
-            <div class="lane">
+            <div class="lane" data-lane="0">
               <div class="clip c0">
                 <svg viewBox="0 0 54 22" fill="none" aria-hidden="true"><path d="M1 11h4l2-6 3 12 3-9 3 7 3-11 3 13 3-8 3 6 3-9 3 8 3-4 3 5 3-7 3 4h6" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
                 ENCODE_WAV → DECODE_WAV · 5 samples
               </div>
             </div>
-            <div class="lane">
-              <div class="clip c1"><svg viewBox="0 0 54 22" fill="none" aria-hidden="true"><path d="M1 4h52" stroke="currentColor" stroke-width="1"/><path d="M1 11c6-7 10 7 16 0s10 7 16 0 10 7 16 0" stroke="currentColor" stroke-width="1.4"/><path d="M1 18h52" stroke="currentColor" stroke-width="1" opacity=".45"/></svg>GAIN_EFFECT(0.70)</div>
+            <div class="lane" data-lane="1">
+              <div class="clip c1"><svg viewBox="0 0 54 22" fill="none" aria-hidden="true"><path d="M1 4h52" stroke="currentColor" stroke-width="1"/><path d="M1 11c6-7 10 7 16 0s10 7 16 0 10 7 16 0" stroke="currentColor" stroke-width="1.4"/><path d="M1 18h52" stroke="currentColor" stroke-width="1" opacity=".45"/></svg><span id="dwGainClip">GAIN_EFFECT(0.70)</span></div>
             </div>
-            <div class="lane">
-              <div class="clip c2"><svg viewBox="0 0 54 22" fill="none" aria-hidden="true"><path d="M2 17V9M9 17V4M16 17V12M23 17V6M30 17V10M37 17V3M44 17V8M51 17V13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>LOWPASS_EFFECT · biquad q 0.71</div>
+            <div class="lane" data-lane="2">
+              <div class="clip c2"><svg viewBox="0 0 54 22" fill="none" aria-hidden="true"><path d="M2 17V9M9 17V4M16 17V12M23 17V6M30 17V10M37 17V3M44 17V8M51 17V13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="dwLpfClip">LOWPASS_EFFECT · cut 0.26</span></div>
             </div>
-            <div class="lane">
+            <div class="lane" data-lane="3">
               <div class="clip c3"><svg viewBox="0 0 54 22" fill="none" aria-hidden="true"><circle cx="10" cy="11" r="5" stroke="currentColor"/><circle cx="44" cy="11" r="5" stroke="currentColor"/><path d="M10 11h34" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="32" cy="11" r="3" fill="currentColor"/></svg>SPATIALIZE_3D → L / R</div>
             </div>
           </div>
@@ -92,12 +94,12 @@
 
       <div class="decks">
         <section class="deck" aria-label="Channel rack">
-          <div class="deck-head"><h2>Channel Rack</h2><span>16 STEPS · 4 STAGES</span></div>
+          <div class="deck-head"><h2 data-zh="通道步进器">Channel Rack</h2><span>16 STEPS · 4 STAGES</span></div>
           <div class="rack dw-scroll" id="dwRack"></div>
         </section>
 
         <section class="deck" aria-label="Mixer">
-          <div class="deck-head"><h2>Mixer</h2><span>MOONDSP · EFFECTNODE</span></div>
+          <div class="deck-head"><h2 data-zh="调音台">Mixer</h2><span>MOONDSP · EFFECTNODE</span></div>
           <div class="mix">
             <div class="ch" data-ch="0">
               <div class="ch-cap"><b>FREQ</b>source</div><span class="slot"></span>
@@ -139,7 +141,7 @@
         </section>
 
         <section class="deck" aria-label="Inspector">
-          <div class="deck-head"><h2>Inspector · Monitor</h2><span>SPEC · SPATIAL · OUT</span></div>
+          <div class="deck-head"><h2 data-zh="监视器 · 检视">Inspector · Monitor</h2><span>SPEC · SPATIAL · OUT</span></div>
           <div class="insp dw-scroll">
             <div class="scope">
               <canvas id="dwScope" width="620" height="284"></canvas>
@@ -202,10 +204,10 @@
     </main>
 
     <footer class="foot">
-      <span>moonaudio · moonbitstack · studio workstation easter egg</span>
+      <span data-zh="moonaudio · moonbitstack · 工作室音频工作台彩蛋">moonaudio · moonbitstack · studio workstation easter egg</span>
       <span>
         <a href="https://github.com/moonbitstack/moonaudio" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="index.html" data-exit>Documentation ↗</a>
+        <a href="index.html" data-exit data-zh="主文档 ↗">Documentation ↗</a>
       </span>
     </footer>
   </div>

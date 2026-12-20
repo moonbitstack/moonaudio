@@ -1,0 +1,109 @@
+midsceneVersion: 1.17.7
+cacheId: moonaudio-site
+caches:
+  - type: plan
+    prompt: Click the "Ogg" button in the container sniffer
+    yamlWorkflow: |
+      tasks:
+        - name: Click the "Ogg" button in the container sniffer
+          flow:
+            - aiTap: ''
+              locate: the "OGG" button in the CONTAINER SNIFFER panel
+            - aiTap: ''
+              locate: the "OGG" button in the CONTAINER SNIFFER panel
+            - aiTap: ''
+              locate: the "OGG" button in the CONTAINER SNIFFER panel
+            - aiTap: ''
+              locate: the "OGG" button in the CONTAINER SNIFFER panel
+            - aiTap: ''
+              locate: the "OGG" button in the CONTAINER SNIFFER panel
+            - aiTap: ''
+              locate: the "OGG" button in the CONTAINER SNIFFER panel
+  - type: plan
+    prompt: Click the "LEAD" preset button in the Channel Rack
+    yamlWorkflow: |
+      tasks:
+        - name: Click the "LEAD" preset button in the Channel Rack
+          flow:
+            - aiTap: ''
+              locate: >-
+                the LEAD preset button in the PATCH SNAPSHOTS section of the Channel
+                Rack
+            - aiTap: ''
+              locate: the LEAD preset button in the PATCH SNAPSHOTS section
+            - aiTap: ''
+              locate: the LEAD preset button (660 Hz) in the PATCH SNAPSHOTS section
+            - aiTap: ''
+              locate: >-
+                the LEAD preset button labeled 'LEAD 660 Hz' in the PATCH SNAPSHOTS
+                section
+            - aiTap: ''
+              locate: the LEAD preset button (660 Hz) in the PATCH SNAPSHOTS section
+  - type: plan
+    prompt: Click the "Day" theme button in the top menu bar
+    yamlWorkflow: |
+      tasks:
+        - name: Click the "Day" theme button in the top menu bar
+          flow:
+            - aiTap: ''
+              locate: the "DAY" theme button in the top menu bar
+  - type: locate
+    prompt: the "OGG" button in the CONTAINER SNIFFER panel
+    cache:
+      xpaths:
+        - /html/body/main[1]/div[1]/section[3]/div[2]/div[1]/div[2]/button[normalize-space()="MP3"]
+  - type: locate
+    prompt: the "OGG" button in the CONTAINER SNIFFER panel
+    cache:
+      xpaths:
+        - /html/body/main[1]/div[1]/section[3]/div[2]/div[1]/div[1]/b[normalize-space()="Container sniffer"]
+  - type: locate
+    prompt: the "OGG" button in the CONTAINER SNIFFER panel
+    cache:
+      xpaths:
+        - /html/body/main[1]/div[1]/section[3]/div[2]/div[1]/div[1]/b[normalize-space()="Container sniffer"]
+  - type: locate
+    prompt: the "OGG" button in the CONTAINER SNIFFER panel
+    cache:
+      xpaths:
+        - /html/body/main[1]/div[1]/section[3]/div[2]/div[1]/div[1]/b[normalize-space()="Container sniffer"]
+  - type: locate
+    prompt: the "OGG" button in the CONTAINER SNIFFER panel
+    cache:
+      xpaths:
+        - /html/body/main[1]/div[1]/section[3]/div[2]/div[1]/div[1]/b[normalize-space()="Container sniffer"]
+  - type: locate
+    prompt: the "OGG" button in the CONTAINER SNIFFER panel
+    cache:
+      xpaths:
+        - /html/body/main[1]/div[1]/section[3]/div[2]/div[1]/div[2]/button[normalize-space()="Ogg"]
+  - type: locate
+    prompt: the LEAD preset button in the PATCH SNAPSHOTS section of the Channel Rack
+    cache:
+      xpaths:
+        - /html/body/div[1]/div[1]/main[1]/div[2]/section[1]/div[normalize-space()="STEPWAVcodec · encode/decodeGAINGainEffectLPFLowpassEffectPANspatialize_3dPatch Snapshots4 PresetsINIT440 HzSUB110 HzLEAD660 HzWARM330 HzSignal ChainLive BusPCM16→GAIN→BIQUAD→3D PANPeak-11.3 dBRMS-18.2 dBWidth49%"]
+  - type: locate
+    prompt: the LEAD preset button in the PATCH SNAPSHOTS section
+    cache:
+      xpaths:
+        - /html/body/div[1]/div[1]/main[1]/div[2]/section[1]/div[normalize-space()="STEPWAVcodec · encode/decodeGAINGainEffectLPFLowpassEffectPANspatialize_3dPatch Snapshots4 PresetsINIT440 HzSUB110 HzLEAD660 HzWARM330 HzSignal ChainLive BusPCM16→GAIN→BIQUAD→3D PANPeak-11.3 dBRMS-18.2 dBWidth49%"]
+  - type: locate
+    prompt: the LEAD preset button (660 Hz) in the PATCH SNAPSHOTS section
+    cache:
+      xpaths:
+        - /html/body/div[1]/div[1]/main[1]/div[2]/section[1]/div[2]/div[normalize-space()="Patch Snapshots4 PresetsINIT440 HzSUB110 HzLEAD660 HzWARM330 HzSignal ChainLive BusPCM16→GAIN→BIQUAD→3D PANPeak-11.3 dBRMS-18.2 dBWidth49%"]
+  - type: locate
+    prompt: the LEAD preset button labeled 'LEAD 660 Hz' in the PATCH SNAPSHOTS section
+    cache:
+      xpaths:
+        - /html/body/div[1]/div[1]/main[1]/div[2]/section[1]/div[2]/div[normalize-space()="Patch Snapshots4 PresetsINIT440 HzSUB110 HzLEAD660 HzWARM330 HzSignal ChainLive BusPCM16→GAIN→BIQUAD→3D PANPeak-11.3 dBRMS-18.2 dBWidth49%"]
+  - type: locate
+    prompt: the LEAD preset button (660 Hz) in the PATCH SNAPSHOTS section
+    cache:
+      xpaths:
+        - /html/body/div[1]/div[1]/main[1]/div[2]/section[1]/div[2]/div[2]/div[2]/button[normalize-space()="LEAD660 Hz"]
+  - type: locate
+    prompt: the "DAY" theme button in the top menu bar
+    cache:
+      xpaths:
+        - /html/body/div[1]/div[1]/div[1]/span[6]/button[normalize-space()="Day"]

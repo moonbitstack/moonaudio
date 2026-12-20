@@ -12,8 +12,12 @@
 
   /* ---------- skin: 25% studio-workstation easter egg, held for the session, re-rolled on refresh ---------- */
   const SKIN_KEY = "moonaudio-skin";
+  const skinParam = new URLSearchParams(location.search).get("skin");
   let skin = store.get(SKIN_KEY);
-  if (navType === "reload" || (skin !== "heat" && skin !== "daw")) {
+  if (skinParam === "daw" || skinParam === "heat") {
+    skin = skinParam;
+    store.set(SKIN_KEY, skin);
+  } else if (navType === "reload" || (skin !== "heat" && skin !== "daw")) {
     skin = Math.random() < 0.25 ? "daw" : "heat";
     store.set(SKIN_KEY, skin);
   }
@@ -28,7 +32,7 @@
     location.replace("daw.html" + location.search + location.hash);
     return;
   }
-  if (skin === "heat" && onEasterPage) {
+  if (skin === "heat" && onEasterPage && skinParam !== "daw") {
     location.replace("index.html");
     return;
   }
