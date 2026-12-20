@@ -137,6 +137,10 @@ moon run src/examples/01-wav-spatial-mix --target native
 moon prove src/laws
 ```
 
+## Conformance
+
+CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering `moon prove src/laws` formal invariants, `scripts/verify_audio_ref.py`, `moon test` conformance suite. An `e2e` job also exercises the rendered user-facing interface.
+
 ## License
 
 Apache-2.0.
