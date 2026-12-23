@@ -1,6 +1,6 @@
 name = "moonbitstack/moonaudio"
 
-version = "0.1.3"
+version = "0.2.0"
 
 readme = "README.md"
 
@@ -30,6 +30,9 @@ keywords = [
   "ring-buffer",
   "spsc",
   "moonsync",
+  "kira",
+  "rodio",
+  "miniaudio",
 ]
 
 description = "MoonBit moonaudio library."
@@ -37,8 +40,8 @@ description = "MoonBit moonaudio library."
 source = "src"
 
 import {
-  "moonbitstack/moondsp@0.1.4",
-  "moonbitstack/moonmath@0.4.2",
-  "moonbitstack/moonnum@0.4.3",
-  "moonbitstack/moonsync@0.2.1",
+  "moonbitstack/moondsp@0.1.5",
+  "moonbitstack/moonmath@0.5.0",
+  "moonbitstack/moonnum@0.5.0",
+  "moonbitstack/moonsync@0.3.0",
 }
