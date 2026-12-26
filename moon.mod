@@ -1,6 +1,6 @@
 name = "moonbitstack/moonaudio"
 
-version = "0.2.2"
+version = "0.2.3"
 
 readme = "README.md"
 
@@ -40,8 +40,8 @@ description = "MoonBit moonaudio library."
 source = "src"
 
 import {
-  "moonbitstack/moondsp@0.1.6",
-  "moonbitstack/moonmath@0.5.0",
-  "moonbitstack/moonnum@0.5.0",
-  "moonbitstack/moonsync@0.3.1",
+  "moonbitstack/moondsp@0.1.7",
+  "moonbitstack/moonmath@0.5.1",
+  "moonbitstack/moonnum@0.6.1",
+  "moonbitstack/moonsync@0.3.2",
 }
