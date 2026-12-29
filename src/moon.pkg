@@ -1,6 +1,12 @@
 import {
   "moonbitstack/moonaudio/spec",
   "moonbitstack/moonaudio/codec",
+  "moonbitstack/moonaudio/clock",
+  "moonbitstack/moonaudio/fx",
   "moonbitstack/moonaudio/spatial",
   "moonbitstack/moonaudio/out",
 }
+
+import {
+  "moonbitstack/moonsync",
+} for "test"

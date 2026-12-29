@@ -4,7 +4,21 @@ package "moonbitstack/moonaudio/laws"
 // Values
 pub fn law_channels_valid(Int32) -> Bool
 
+pub fn law_compressor_gain_nonpositive(Int32) -> Bool
+
+pub fn law_dag_edge_acyclic(Int32, Int32) -> Bool
+
+pub fn law_decode_limit_safe(Int32, Int32) -> Bool
+
+pub fn law_doppler_bounded(Int32, Int32, Int32) -> Bool
+
+pub fn law_equal_power_angle_range(Int32) -> Bool
+
+pub fn law_limiter_ceiling_bound(Int32, Int32) -> Bool
+
 pub fn law_pcm16_clamped(Int32) -> Bool
+
+pub fn law_quantize_monotonic(Int32, Int32) -> Bool
 
 pub fn law_ring_capacity_bound(Int32, Int32) -> Bool
 

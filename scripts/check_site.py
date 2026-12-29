@@ -207,12 +207,13 @@ def mbti_names(path: Path) -> list[str]:
                 mm = re.search(r"\b(?:struct|enum|suberror|trait|typealias)\s+([A-Za-z_]\w*)", line)
                 if mm:
                     names.append(mm.group(1))
-            # collect members of multi-line struct/enum/trait blocks
+            # collect members of multi-line pub(all) struct/enum/trait blocks
+            is_public_members = line.startswith("pub(all)") or kind == "trait"
             depth = line.count("{") - line.count("}")
             j = i + 1
             while depth > 0 and j < len(lines):
                 s = lines[j].strip()
-                if s and not s.startswith(("#", "//", "}", "pub", "fn")):
+                if is_public_members and s and not s.startswith(("#", "//", "}", "pub", "fn")):
                     # struct field / enum variant
                     mm = re.match(r"(?:mut\s+)?([A-Za-z_]\w*)\s*(?::|,|$)", s)
                     if mm:

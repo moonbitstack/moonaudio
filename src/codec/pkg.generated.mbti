@@ -2,19 +2,152 @@
 package "moonbitstack/moonaudio/codec"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonaudio/spec",
 }
 
 // Values
+pub fn decode_flac(BytesView, limits? : @spec.DecodeLimits) -> @spec.AudioBuffer raise @spec.AudioError
+
+pub fn decode_wav(BytesView, limits? : @spec.DecodeLimits) -> @spec.AudioBuffer raise @spec.AudioError
+
 pub fn decode_wav_pcm16(BytesView) -> Result[@spec.AudioBuffer, String]
 
+pub fn encode_flac(@spec.AudioBuffer) -> Bytes
+
+pub fn encode_wav_f32(@spec.AudioBuffer) -> Bytes
+
 pub fn encode_wav_pcm16(@spec.AudioBuffer) -> Bytes
+
+pub fn encode_wav_pcm24(@spec.AudioBuffer) -> Bytes
+
+pub fn ogg_crc32(BytesView) -> Int32
+
+pub fn parse_mp3_info(BytesView) -> Mp3Info raise @spec.AudioError
+
+pub fn parse_opus_head(BytesView) -> OpusHead raise @spec.AudioError
+
+pub fn parse_opus_toc(Byte) -> OpusToc
+
+pub fn parse_vorbis_id(BytesView) -> VorbisInfo raise @spec.AudioError
+
+pub fn probe_metadata(BytesView) -> @spec.AudioMetadata
+
+pub fn read_ogg_page(BytesView, Int32) -> (OggPage, Int32) raise @spec.AudioError
+
+pub fn skip_id3v2(BytesView) -> Int32
 
 pub fn sniff_container(BytesView) -> @spec.ContainerKind
 
 // Errors
 
 // Types and methods
+pub struct FlacDecoder {
+  buf : @spec.AudioBuffer
+  mut pos : Int32
+}
+pub fn FlacDecoder::new(BytesView, limits? : @spec.DecodeLimits) -> Self raise @spec.AudioError
+pub impl @spec.AudioDecoder for FlacDecoder
+
+pub struct Mp3Decoder {
+  info : Mp3Info
+  data : Bytes
+  offset : Int32
+}
+pub fn Mp3Decoder::new(Bytes, limits? : @spec.DecodeLimits) -> Self raise @spec.AudioError
+pub impl @spec.AudioDecoder for Mp3Decoder
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Mp3Info {
+  sample_rate : Int32
+  channels : Int32
+  bitrate_kbps : Int32
+  audio_offset : Int32
+  total_samples : Int64
+  encoder_delay : Int32
+  encoder_padding : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct OggPage {
+  flags : Int32
+  granule : Int64
+  serial : Int32
+  sequence : Int32
+  payload : Bytes
+}
+
+pub struct OpusDecoder {
+  head : OpusHead
+  data : Bytes
+  offset : Int32
+}
+pub fn OpusDecoder::new(Bytes, limits? : @spec.DecodeLimits) -> Self raise @spec.AudioError
+pub impl @spec.AudioDecoder for OpusDecoder
+
+#derive(Eq, @debug.Debug)
+pub(all) struct OpusHead {
+  channels : Int32
+  pre_skip : Int32
+  input_sample_rate : Int32
+  output_gain : Int32
+  mapping_family : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum OpusMode {
+  Silk
+  Hybrid
+  Celt
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct OpusToc {
+  mode : OpusMode
+  bandwidth_hz : Int32
+  frame_us : Int32
+  stereo : Bool
+  code : Int32
+}
+
+pub struct RangeDecoder {
+  data : BytesView
+  mut pos : Int32
+  mut rng : Int64
+  mut val : Int64
+}
+pub fn RangeDecoder::decode_uniform(Self, Int64) -> Int64
+pub fn RangeDecoder::new(BytesView) -> Self
+
+pub struct VorbisDecoder {
+  info : VorbisInfo
+  data : Bytes
+  offset : Int32
+}
+pub fn VorbisDecoder::new(Bytes, limits? : @spec.DecodeLimits) -> Self raise @spec.AudioError
+pub impl @spec.AudioDecoder for VorbisDecoder
+
+#derive(Eq, @debug.Debug)
+pub(all) struct VorbisInfo {
+  version : Int32
+  channels : Int32
+  sample_rate : Int32
+  bitrate_nominal : Int32
+  blocksize_0 : Int32
+  blocksize_1 : Int32
+}
+
+pub struct WavDecoder {
+  data : Bytes
+  hdr : WavHeader
+  mut cursor : Int32
+  adpcm_cache : Array[Double]?
+  mut adpcm_pos : Int32
+}
+pub fn WavDecoder::new(Bytes, limits? : @spec.DecodeLimits) -> Self raise @spec.AudioError
+pub impl @spec.AudioDecoder for WavDecoder
+
+type WavHeader
 
 // Type aliases
 

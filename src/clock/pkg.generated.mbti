@@ -1,0 +1,108 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonaudio/clock"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonaudio/spec",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Adsr {
+  attack_s : Double
+  decay_s : Double
+  sustain : Double
+  release_s : Double
+  mut stage : Int32
+  mut level : Double
+}
+pub fn Adsr::new(attack_s? : Double, decay_s? : Double, sustain? : Double, release_s? : Double) -> Self
+pub fn Adsr::note_off(Self) -> Unit
+pub fn Adsr::note_on(Self) -> Unit
+pub impl @spec.Modulator for Adsr
+
+#derive(Eq, @debug.Debug)
+pub struct AudioClock {
+  sample_rate : Int32
+  mut bpm : Double
+  beats_per_bar : Int32
+  mut frame : Int64
+  mut playing : Bool
+}
+pub fn AudioClock::advance(Self, Int32) -> Unit
+pub fn AudioClock::bar(Self) -> Int64
+pub fn AudioClock::beat(Self) -> Double
+pub fn AudioClock::beats_in_block(Self, Int32) -> Array[Int64]
+pub fn AudioClock::frame_of_beat(Self, Int64) -> Int64
+pub fn AudioClock::frames_per_bar(Self) -> Double
+pub fn AudioClock::frames_per_beat(Self) -> Double
+pub fn AudioClock::new(sample_rate? : Int32, bpm? : Double, beats_per_bar? : Int32) -> Self
+pub fn AudioClock::next_quantized_frame(Self, Quantize) -> Int64
+pub fn AudioClock::reset(Self) -> Unit
+pub fn AudioClock::set_bpm(Self, Double) -> Unit
+pub fn AudioClock::set_playing(Self, Bool) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Easing {
+  Linear
+  SmoothStep
+  Exponential
+}
+
+pub struct Lfo {
+  freq_hz : Double
+  depth : Double
+  mut phase : Double
+}
+pub fn Lfo::new(Double, depth? : Double) -> Self
+pub impl @spec.Modulator for Lfo
+
+type ParamEvent
+
+pub struct ParamTrack {
+  default_value : Double
+  events : Array[ParamEvent]
+}
+pub fn ParamTrack::exp_ramp_to(Self, Int64, Double) -> Unit
+pub fn ParamTrack::linear_ramp_to(Self, Int64, Double) -> Unit
+pub fn ParamTrack::new(Double) -> Self
+pub fn ParamTrack::set_at(Self, Int64, Double) -> Unit
+pub fn ParamTrack::value_at(Self, Int64) -> Double
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Quantize {
+  Immediate
+  Beat
+  Bar
+  Subdiv(Int32)
+}
+
+pub struct StemGroup {
+  stems : Array[String]
+  gains : Array[Double]
+  mut active_index : Int32
+  mut pending_frame : Int64
+  mut pending_index : Int32
+  fade_frames : Int64
+}
+pub fn StemGroup::commit(Self, Int64) -> Unit
+pub fn StemGroup::gain_at(Self, Int32, Int64) -> Double
+pub fn StemGroup::new(Array[String], fade_frames? : Int64) -> Self
+pub fn StemGroup::set_layer_gain(Self, Int32, Double) -> Unit
+pub fn StemGroup::switch_to(Self, Int32, AudioClock, quantize? : Quantize) -> Int64
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Tween {
+  from : Double
+  to : Double
+  duration_frames : Int64
+  easing : Easing
+}
+pub fn Tween::value_at(Self, Int64) -> Double
+
+// Type aliases
+
+// Traits

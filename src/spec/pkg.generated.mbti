@@ -3,11 +3,24 @@ package "moonbitstack/moonaudio/spec"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonknob",
+  "moonbitstack/moonward",
 }
 
 // Values
+pub let decode_limits : DecodeLimits
+
+pub let engine_config : EngineConfig
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror AudioError {
+  InvalidFormat(String)
+  LimitExceeded(String)
+  DeviceFailure(String)
+}
+pub fn AudioError::error_class(Self) -> @moonward.ErrorClass
+pub impl @moonward.ErrorClassified for AudioError
 
 // Types and methods
 #derive(Eq, @debug.Debug)
@@ -23,21 +36,75 @@ pub(all) struct AudioFormat {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) struct AudioMetadata {
+  container : ContainerKind
+  sample_rate : Int32
+  channels : Int32
+  bits_per_sample : Int32
+  total_frames : Int64
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) enum ContainerKind {
   Wav
   Ogg
+  Opus
   Mp3
   Flac
+  Adpcm
   Unknown
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DecodeLimits {
+  max_bytes : Int64
+  max_frames : Int64
+  max_channels : Int32
+  max_sample_rate : Int32
+}
+#callsite(autofill(loc))
+pub fn DecodeLimits::resolve(base? : Self, max_bytes? : Int64, max_frames? : Int64, max_channels? : Int32, max_sample_rate? : Int32, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EngineConfig {
+  sample_rate : Int32
+  channels : Int32
+  block_size : Int32
+  max_voices : Int32
+}
+#callsite(autofill(loc))
+pub fn EngineConfig::resolve(base? : Self, sample_rate? : Int32, channels? : Int32, block_size? : Int32, max_voices? : Int32, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SampleLayout {
+  Interleaved
+  Planar
 }
 
 // Type aliases
 
 // Traits
+pub(open) trait AudioDecoder {
+  fn format(Self) -> AudioFormat
+  fn read_frames(Self, Int32) -> Array[Double] raise AudioError
+  fn seek_frame(Self, Int64) -> Unit raise AudioError
+}
+
 pub(open) trait AudioOutput {
   fn write_frames(Self, ArrayView[Double]) -> Int32
 }
 
+pub(open) trait AudioSource {
+  fn source_format(Self) -> AudioFormat
+  fn pull_frames(Self, Array[Double]) -> Int32
+}
+
 pub(open) trait EffectNode {
   fn process(Self, Array[Double]) -> Array[Double]
+  fn process_block(Self, Array[Double]) -> Unit = _
+}
+
+pub(open) trait Modulator {
+  fn value(Self) -> Double
+  fn advance(Self, Int32, Double) -> Unit
 }

@@ -3,37 +3,120 @@ package "moonbitstack/moonaudio/spatial"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonaudio/fx",
   "moonbitstack/moonaudio/spec",
+  "moonbitstack/moondsp/filter",
 }
 
 // Values
+pub fn align_sample_rate(Array[Double], Int32, Int32) -> Array[Double]
+
+pub fn attenuate(Double, ref_dist? : Double, max_dist? : Double, model? : DistanceModel) -> Double
+
+pub fn doppler_factor(Listener, Emitter, speed_of_sound? : Double, min_pitch? : Double, max_pitch? : Double) -> Double
+
 pub fn spatialize_3d((Double, Double, Double), (Double, Double, Double), ref_dist? : Double, max_dist? : Double) -> (Double, Double)
+
+pub fn spatialize_emitter(Listener, Emitter) -> SpatialParams
 
 // Errors
 
 // Types and methods
 #derive(Eq, @debug.Debug)
-pub(all) struct GainEffect {
-  gain : Double
+pub(all) enum DistanceModel {
+  Inverse(Double)
+  Linear
+  Exponential(Double)
 }
-pub fn GainEffect::new(Double) -> Self
-pub impl @spec.EffectNode for GainEffect
 
 #derive(Eq, @debug.Debug)
-pub(all) struct LowpassEffect {
-  norm_cutoff : Double
-  q : Double
+pub(all) struct Emitter {
+  position : (Double, Double, Double)
+  velocity : (Double, Double, Double)
+  ref_dist : Double
+  max_dist : Double
+  occlusion : Double
 }
-pub fn LowpassEffect::new(Double, q? : Double) -> Self
-pub impl @spec.EffectNode for LowpassEffect
+
+pub struct HrtfPanner {
+  sample_rate : Double
+  head_radius : Double
+  delay_l : Array[Double]
+  delay_r : Array[Double]
+  mut pos : Int32
+  shadow_l : @filter.SosStream
+  shadow_r : @filter.SosStream
+}
+pub fn HrtfPanner::itd_samples(Self, Double) -> Double
+pub fn HrtfPanner::new(sample_rate? : Double, head_radius? : Double) -> Self
+pub fn HrtfPanner::process(Self, Array[Double], Double) -> (Array[Double], Array[Double])
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Listener {
+  position : (Double, Double, Double)
+  velocity : (Double, Double, Double)
+}
 
 pub(all) struct Mixer {
   effects : Array[&@spec.EffectNode]
+  tracks : Array[Track]
 }
+pub fn Mixer::add_bus(Self, String, gain? : Double) -> Int32
 pub fn Mixer::add_effect(Self, &@spec.EffectNode) -> Unit
+pub fn Mixer::connect_send(Self, Int32, Int32, gain? : Double) -> Unit raise @spec.AudioError
 pub fn Mixer::mix(Self, Array[Array[Double]]) -> Array[Double]
 pub fn Mixer::new() -> Self
+pub fn Mixer::set_bus_gain(Self, Int32, Double) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct OcclusionState {
+  amount : Double
+  cutoff_norm : Double
+  reverb_send : Double
+}
+pub fn OcclusionState::from_amount(Double) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SoundCone {
+  inner_angle_deg : Double
+  outer_angle_deg : Double
+  outer_gain : Double
+}
+pub fn SoundCone::gain(Self, (Double, Double, Double), (Double, Double, Double)) -> Double
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SpatialParams {
+  left_gain : Double
+  right_gain : Double
+  pitch : Double
+  occlusion : OcclusionState
+}
+
+pub struct Track {
+  id : Int32
+  name : String
+  mut gain : Double
+  effects : Array[&@spec.EffectNode]
+  sends : Array[(Int32, Double)]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Voice {
+  id : Int32
+  priority : Int32
+  active : Bool
+}
+
+pub struct VoicePool {
+  max_voices : Int32
+  voices : Array[Voice]
+}
+pub fn VoicePool::acquire(Self, Int32, Int32) -> Int32?
+pub fn VoicePool::new(max_voices? : Int32) -> Self
 
 // Type aliases
+pub using @fx {type GainEffect}
+
+pub using @fx {type LowpassEffect}
 
 // Traits

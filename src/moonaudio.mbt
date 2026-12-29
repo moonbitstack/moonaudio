@@ -17,12 +17,33 @@ pub fn decode_wav(data : BytesView) -> Result[@spec.AudioBuffer, String] {
 }
 
 ///|
+/// Encode a buffer as a lossless RFC 9639 16-bit FLAC stream.
+pub fn encode_flac(buf : @spec.AudioBuffer) -> Bytes {
+  @codec.encode_flac(buf)
+}
+
+///|
+/// Decode a pure MoonBit RFC 9639 FLAC stream with resource limits.
+pub fn decode_flac(
+  data : BytesView,
+  limits~ : @spec.DecodeLimits = @spec.decode_limits,
+) -> @spec.AudioBuffer raise @spec.AudioError {
+  @codec.decode_flac(data, limits~)
+}
+
+///|
 /// Identify the container kind from the first bytes of a stream.
 ///
-/// Recognises RIFF/WAVE, Ogg (`OggS`), FLAC (`fLaC`), MP3 (`ID3` tag or an MPEG
-/// frame sync word), and falls back to `Unknown`.
+/// Recognises RIFF/WAVE, RF64, Ogg Opus, Ogg Vorbis (`OggS`), FLAC (`fLaC`),
+/// MP3 (`ID3` tag or an MPEG frame sync word), and falls back to `Unknown`.
 pub fn sniff(data : BytesView) -> @spec.ContainerKind {
   @codec.sniff_container(data)
+}
+
+///|
+/// Probe stream metadata without decoding the audio payload.
+pub fn probe(data : BytesView) -> @spec.AudioMetadata {
+  @codec.probe_metadata(data)
 }
 
 ///|
@@ -56,4 +77,35 @@ pub fn write_to_output(
 /// Create a bounded `RingBufferOutput` that holds `capacity` samples.
 pub fn new_ring_output(capacity : Int32) -> @out.RingBufferOutput {
   @out.RingBufferOutput::new(capacity)
+}
+
+///|
+/// Create a sample-accurate musical clock at `sample_rate` Hz and `bpm`.
+pub fn new_clock(
+  sample_rate~ : Int32 = 48000,
+  bpm~ : Double = 120.0,
+  beats_per_bar~ : Int32 = 4,
+) -> @clock.AudioClock {
+  @clock.AudioClock::new(sample_rate~, bpm~, beats_per_bar~)
+}
+
+///|
+/// Create a deterministic headless `OfflineRenderer`.
+pub fn new_offline(
+  format~ : @spec.AudioFormat = { sample_rate: 48000, channels: 2, },
+  block_size~ : Int32 = 256,
+) -> @out.OfflineRenderer {
+  @out.OfflineRenderer::new(format~, block_size~)
+}
+
+///|
+/// Create a new DAG sub-bus `Mixer`.
+pub fn new_mixer() -> @spatial.Mixer {
+  @spatial.Mixer::new()
+}
+
+///|
+/// Create a brickwall `LimiterEffect` capped at `ceiling`.
+pub fn new_limiter(ceiling~ : Double = 0.99) -> @fx.LimiterEffect {
+  @fx.LimiterEffect::new(ceiling~)
 }

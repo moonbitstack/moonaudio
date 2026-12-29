@@ -49,8 +49,10 @@ pub fn demo_wav(
   let kind_name = match kind {
     @spec.ContainerKind::Wav => "Wav"
     @spec.ContainerKind::Ogg => "Ogg"
+    @spec.ContainerKind::Opus => "Opus"
     @spec.ContainerKind::Mp3 => "Mp3"
     @spec.ContainerKind::Flac => "Flac"
+    @spec.ContainerKind::Adpcm => "Adpcm"
     @spec.ContainerKind::Unknown => "Unknown"
   }
   let mut decoded_text = ""
@@ -115,8 +117,10 @@ pub fn demo_sniff(kind : String) -> String {
   match @moonaudio.sniff(data) {
     @spec.ContainerKind::Wav => "Wav"
     @spec.ContainerKind::Ogg => "Ogg"
+    @spec.ContainerKind::Opus => "Opus"
     @spec.ContainerKind::Mp3 => "Mp3"
     @spec.ContainerKind::Flac => "Flac"
+    @spec.ContainerKind::Adpcm => "Adpcm"
     @spec.ContainerKind::Unknown => "Unknown"
   }
 }

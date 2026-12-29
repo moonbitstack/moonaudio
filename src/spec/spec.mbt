@@ -2,16 +2,30 @@
 /// Container families recognised from a stream's leading bytes.
 #derive(Eq, Debug)
 pub(all) enum ContainerKind {
-  /// RIFF/WAVE PCM stream.
+  /// RIFF/WAVE or RF64 PCM stream.
   Wav
-  /// Ogg container (`OggS` capture pattern).
+  /// Ogg container (`OggS` capture pattern, typically Vorbis).
   Ogg
+  /// Ogg Opus stream (`OpusHead` magic in first page).
+  Opus
   /// MPEG audio (`ID3` tag or frame sync word).
   Mp3
   /// Native FLAC stream (`fLaC` marker).
   Flac
+  /// IMA-ADPCM encoded stream or chunk.
+  Adpcm
   /// No known magic matched.
   Unknown
+}
+
+///|
+/// Sample memory layout.
+#derive(Eq, Debug)
+pub(all) enum SampleLayout {
+  /// Samples interleaved by frame: `[L0, R0, L1, R1, ...]`.
+  Interleaved
+  /// Separate channel planes: `[L0..Ln, R0..Rn]`.
+  Planar
 }
 
 ///|
@@ -25,6 +39,22 @@ pub(all) struct AudioFormat {
 }
 
 ///|
+/// Lightweight container metadata extracted without full decoding.
+#derive(Eq, Debug)
+pub(all) struct AudioMetadata {
+  /// Detected container family.
+  container : ContainerKind
+  /// Sample rate in Hz (0 if unknown).
+  sample_rate : Int32
+  /// Channel count (0 if unknown).
+  channels : Int32
+  /// Bits per sample (0 if unknown or compressed).
+  bits_per_sample : Int32
+  /// Total sample frames (0 if unknown or streaming).
+  total_frames : Int64
+}
+
+///|
 /// Decoded audio: its format and normalised samples (typically `-1..1`).
 #derive(Eq, Debug)
 pub(all) struct AudioBuffer {
@@ -35,15 +65,28 @@ pub(all) struct AudioBuffer {
 }
 
 ///|
-/// A processing stage that transforms a sample buffer.
-pub(open) trait EffectNode {
-  ///| Return `input` transformed by this effect.
-  fn process(Self, Array[Double]) -> Array[Double]
+/// Structured error type for codecs, mixing graphs, and audio outputs.
+#derive(Eq, Debug)
+pub(all) suberror AudioError {
+  /// Header or payload is malformed, unsupported, or violates DAG acyclicity.
+  InvalidFormat(String)
+  /// Stream exceeded configured `DecodeLimits`.
+  LimitExceeded(String)
+  /// Hardware device or sink disconnected or failed.
+  DeviceFailure(String)
 }
 
 ///|
-/// A destination that accepts audio frames.
-pub(open) trait AudioOutput {
-  ///| Accept up to `frames.length()` frames and return how many were written.
-  fn write_frames(Self, ArrayView[Double]) -> Int32
+/// Classify `AudioError` into `moonward.ErrorClass`.
+pub fn AudioError::error_class(self : AudioError) -> @moonward.ErrorClass {
+  match self {
+    InvalidFormat(_) => @moonward.ErrorClass::Refused
+    LimitExceeded(_) => @moonward.ErrorClass::Exceeded
+    DeviceFailure(_) => @moonward.ErrorClass::Broken
+  }
+}
+
+///|
+pub impl @moonward.ErrorClassified for AudioError with fn error_class(self) {
+  self.error_class()
 }

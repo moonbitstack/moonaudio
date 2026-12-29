@@ -133,8 +133,10 @@ rate=48000 channels=1 samples=3 s1=0.5</pre></div>
   match k {
     @spec.ContainerKind::Wav => <span class="s">"Wav"</span>
     @spec.ContainerKind::Ogg => <span class="s">"Ogg"</span>
+    @spec.ContainerKind::Opus => <span class="s">"Opus"</span>
     @spec.ContainerKind::Mp3 => <span class="s">"Mp3"</span>
     @spec.ContainerKind::Flac => <span class="s">"Flac"</span>
+    @spec.ContainerKind::Adpcm => <span class="s">"Adpcm"</span>
     @spec.ContainerKind::Unknown => <span class="s">"Unknown"</span>
   }
 }

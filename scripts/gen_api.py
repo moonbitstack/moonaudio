@@ -38,16 +38,33 @@ PACKAGES = [
         "codec",
         "moonbitstack/moonaudio/codec",
         "src/codec",
-        "PCM16 RIFF/WAVE encoding and decoding plus header-based container sniffing "
-        "for WAV, Ogg, MP3 and FLAC.",
+        "Multi-format audio codecs: container sniffing, metadata probing, WAV "
+        "(PCM8/16/24/32, IEEE Float32/64, IMA-ADPCM), RFC 9639 FLAC encode/decode, "
+        "Ogg Vorbis, MP3, and RFC 6716 Opus header/range decoder cores.",
+    ),
+    (
+        "clock",
+        "moonbitstack/moonaudio/clock",
+        "src/clock",
+        "Sample-accurate musical clock `AudioClock`, beat/bar quantisation, "
+        "`Tween`/`Adsr`/`Lfo`/`ParamTrack` automation, and interactive `StemGroup`.",
+    ),
+    (
+        "fx",
+        "moonbitstack/moonaudio/fx",
+        "src/fx",
+        "Audio effects backed by `moondsp`: `GainEffect`, `LowpassEffect`, "
+        "`HighpassEffect`, `ParametricEq`, `DistortionEffect`, `DelayEffect`, "
+        "`ChorusEffect`, `FdnReverb`, `ConvolverEffect`, `CompressorEffect`, and "
+        "`LimiterEffect`.",
     ),
     (
         "spatial",
         "moonbitstack/moonaudio/spatial",
         "src/spatial",
-        "The mixing and spatial stage: `GainEffect`, the moondsp-backed "
-        "`LowpassEffect`, the `Mixer` voice bus and `spatialize_3d` equal-power "
-        "3D panning.",
+        "The mixing and spatial stage: `DistanceModel`, `SoundCone`, `HrtfPanner`, "
+        "`Listener`/`Emitter` Doppler and occlusion, DAG `Mixer`, `VoicePool`, "
+        "and `spatialize_3d` (re-exporting `GainEffect`/`LowpassEffect`).",
     ),
     (
         "out",
@@ -546,6 +563,12 @@ def render_package(pkg_slug: str, model: dict, docs: dict, params: dict, blurb: 
             doc = docs.get(ename, "")
             if doc:
                 out.append(f'<div class="doc">{md_to_html(doc)}</div>')
+            own = [m for m in e["methods"] if docs.get(m["name"])]
+            if own:
+                out.append('<div class="method-list"><div class="mlabel">Methods</div>')
+                for m in own:
+                    out.append(render_item(m, docs, params, f"m-{pkg_slug}-{slug(m['name'])}"))
+                out.append("</div>")
             out.append("</section>")
 
     if model["functions"]:

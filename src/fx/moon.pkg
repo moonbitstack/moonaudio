@@ -1,0 +1,6 @@
+import {
+  "moonbitlang/core/math",
+  "moonbitstack/moondsp/filter",
+  "moonbitstack/moondsp/spectral",
+  "moonbitstack/moonaudio/spec",
+}

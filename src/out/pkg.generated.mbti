@@ -14,13 +14,44 @@ import {
 
 // Types and methods
 #derive(Eq, @debug.Debug)
+pub(all) enum AudioCmd {
+  PlayVoice(Int32, Double)
+  StopVoice(Int32)
+  SetGain(Int32, Double)
+  SetListener(Double, Double, Double)
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) enum BackendKind {
   WebAudio
   Wasapi
   CoreAudio
+  PipeWire
   Alsa
+  Offline
   Null
 }
+
+pub struct CommandRing {
+  ring : @chan.Spsc[AudioCmd]
+}
+pub fn CommandRing::drain(Self, Int32) -> Array[AudioCmd]
+pub fn CommandRing::len(Self) -> Int32
+pub fn CommandRing::new(capacity? : Int32) -> Self
+pub fn CommandRing::push(Self, AudioCmd) -> Bool
+pub impl @moonsync.Closable for CommandRing
+
+pub struct DeviceOutput {
+  backend : BackendKind
+  format : @spec.AudioFormat
+  bridge : SpscAudioOutput
+  mut open : Bool
+}
+pub fn DeviceOutput::is_open(Self) -> Bool
+pub fn DeviceOutput::new(backend? : BackendKind, format? : @spec.AudioFormat, capacity? : Int32) -> Self
+pub fn DeviceOutput::pull_callback(Self, Int32) -> Array[Double]
+pub impl @spec.AudioOutput for DeviceOutput
+pub impl @moonsync.Closable for DeviceOutput
 
 #derive(Eq, @debug.Debug)
 pub(all) struct NullOutput {
@@ -29,6 +60,16 @@ pub(all) struct NullOutput {
 }
 pub fn NullOutput::new(backend? : BackendKind) -> Self
 pub impl @spec.AudioOutput for NullOutput
+
+pub struct OfflineRenderer {
+  format : @spec.AudioFormat
+  block_size : Int32
+  samples : Array[Double]
+}
+pub fn OfflineRenderer::new(format? : @spec.AudioFormat, block_size? : Int32) -> Self
+pub fn OfflineRenderer::render_source(Self, &@spec.AudioSource, Int32) -> @spec.AudioBuffer
+pub fn OfflineRenderer::to_buffer(Self) -> @spec.AudioBuffer
+pub impl @spec.AudioOutput for OfflineRenderer
 
 #derive(Eq, @debug.Debug)
 pub(all) struct RingBufferOutput {

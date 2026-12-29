@@ -1,0 +1,135 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonaudio/fx"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonaudio/spec",
+  "moonbitstack/moondsp/filter",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ChorusEffect {
+  sample_rate : Double
+  base_ms : Double
+  depth_ms : Double
+  rate_hz : Double
+  mix : Double
+  buf : Array[Double]
+  mut write_pos : Int32
+  mut phase : Double
+}
+pub fn ChorusEffect::new(sample_rate? : Double, base_ms? : Double, depth_ms? : Double, rate_hz? : Double, mix? : Double) -> Self
+pub impl @spec.EffectNode for ChorusEffect
+
+pub struct CompressorEffect {
+  threshold_db : Double
+  ratio : Double
+  knee_db : Double
+  attack_s : Double
+  release_s : Double
+  sample_rate : Double
+  mut env : Double
+}
+pub fn CompressorEffect::gain_reduction_db(Self, Double) -> Double
+pub fn CompressorEffect::new(threshold_db? : Double, ratio? : Double, knee_db? : Double, attack_s? : Double, release_s? : Double, sample_rate? : Double) -> Self
+pub fn CompressorEffect::process_sidechain(Self, Array[Double], Array[Double]) -> Array[Double]
+pub impl @spec.EffectNode for CompressorEffect
+
+pub struct ConvolverEffect {
+  impulse : Array[Double]
+  mix : Double
+}
+pub fn ConvolverEffect::new(Array[Double], mix? : Double) -> Self
+pub impl @spec.EffectNode for ConvolverEffect
+
+pub struct DelayEffect {
+  delay_samples : Int32
+  feedback : Double
+  mix : Double
+  buf : Array[Double]
+  mut pos : Int32
+}
+pub fn DelayEffect::new(Int32, feedback? : Double, mix? : Double) -> Self
+pub impl @spec.EffectNode for DelayEffect
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DistortionEffect {
+  drive : Double
+  mix : Double
+  oversample : Bool
+}
+pub fn DistortionEffect::new(drive? : Double, mix? : Double, oversample? : Bool) -> Self
+pub impl @spec.EffectNode for DistortionEffect
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EqBand {
+  shape : EqShape
+  norm_freq : Double
+  q : Double
+  gain_db : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum EqShape {
+  LowShelf
+  Peaking
+  HighShelf
+}
+
+pub struct FdnReverb {
+  decay : Double
+  damp : Double
+  mix : Double
+  lines : Array[Array[Double]]
+  pos : Array[Int32]
+  lp : Array[Double]
+}
+pub fn FdnReverb::new(decay? : Double, damp? : Double, mix? : Double) -> Self
+pub impl @spec.EffectNode for FdnReverb
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GainEffect {
+  gain : Double
+}
+pub fn GainEffect::new(Double) -> Self
+pub impl @spec.EffectNode for GainEffect
+
+pub struct HighpassEffect {
+  norm_cutoff : Double
+  q : Double
+  stream : @filter.SosStream
+}
+pub fn HighpassEffect::new(Double, q? : Double) -> Self
+pub impl @spec.EffectNode for HighpassEffect
+
+pub struct LimiterEffect {
+  ceiling : Double
+  release_coeff : Double
+  mut env : Double
+}
+pub fn LimiterEffect::new(ceiling? : Double, release_s? : Double, sample_rate? : Double) -> Self
+pub impl @spec.EffectNode for LimiterEffect
+
+pub struct LowpassEffect {
+  norm_cutoff : Double
+  q : Double
+  stream : @filter.SosStream
+}
+pub fn LowpassEffect::new(Double, q? : Double) -> Self
+pub impl @spec.EffectNode for LowpassEffect
+
+pub struct ParametricEq {
+  bands : Array[EqBand]
+  stream : @filter.SosStream
+}
+pub fn ParametricEq::new(Array[EqBand]) -> Self
+pub fn ParametricEq::reset(Self) -> Unit
+pub impl @spec.EffectNode for ParametricEq
+
+// Type aliases
+
+// Traits

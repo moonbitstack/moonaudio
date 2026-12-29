@@ -2,16 +2,33 @@
 package "moonbitstack/moonaudio"
 
 import {
+  "moonbitstack/moonaudio/clock",
+  "moonbitstack/moonaudio/fx",
   "moonbitstack/moonaudio/out",
+  "moonbitstack/moonaudio/spatial",
   "moonbitstack/moonaudio/spec",
 }
 
 // Values
+pub fn decode_flac(BytesView, limits? : @spec.DecodeLimits) -> @spec.AudioBuffer raise @spec.AudioError
+
 pub fn decode_wav(BytesView) -> Result[@spec.AudioBuffer, String]
+
+pub fn encode_flac(@spec.AudioBuffer) -> Bytes
 
 pub fn encode_wav(@spec.AudioBuffer) -> Bytes
 
+pub fn new_clock(sample_rate? : Int32, bpm? : Double, beats_per_bar? : Int32) -> @clock.AudioClock
+
+pub fn new_limiter(ceiling? : Double) -> @fx.LimiterEffect
+
+pub fn new_mixer() -> @spatial.Mixer
+
+pub fn new_offline(format? : @spec.AudioFormat, block_size? : Int32) -> @out.OfflineRenderer
+
 pub fn new_ring_output(Int32) -> @out.RingBufferOutput
+
+pub fn probe(BytesView) -> @spec.AudioMetadata
 
 pub fn sniff(BytesView) -> @spec.ContainerKind
 
